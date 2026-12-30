@@ -1,0 +1,15 @@
+{
+  "name": "Segnapunti Scala 40",
+  "short_name": "Scala 40",
+  "description": "Segnapunti per la Scala 40 in due, con imprevisti, poteri e missioni segrete.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#38211a",
+  "theme_color": "#38211a",
+  "icons": [
+    {"src": "icona-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icona-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
