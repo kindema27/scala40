@@ -79,6 +79,8 @@ function scena(c){if(c===cOra)return;cOra=c;const R=document.documentElement;c?R
  $('brace').innerHTML=Array.from({length:[0,9,16,24][c]},(_,i)=>`<i style="left:${(i*41+7)%100}%;width:${4+i*7%6}px;height:${4+i*7%6}px;animation-duration:${6+i*5%7}s;animation-delay:-${i*1.7%11}s"></i>`).join('')}
 /* Scarica in anticipo le immagini del livello che sta per arrivare */
 let pronto=0;function anticipa(m){const c=livello(m)+1;if(!m.op.caos||c>3||c<=pronto||m.hands.length%PASSO<PASSO-2)return;pronto=c;const s=sfx(c),l=[`cielo${s}`,`prato${s}`,'sole-c'];[0,1].forEach(p=>{l.push(`fondo-${p}${s}`,`fronde-${p}${s}`,`cielo-${p}${s}`);if(c>1)[1,0,-1].forEach(u=>l.push(`${F(p)}-${p}-${u}-i`))});l.forEach(n=>new Image().src=`img/${n}.webp`)}
+const info=(t,k,n)=>`<button type="button" class="info" data-in="${t}${k}" aria-label="Spiegazione di ${n}"><span>i</span></button>`;
+const spiega=(q,d,e)=>`<dl class="spiega">${q?`<div><dt>Quando</dt><dd>${q}</dd></div>`:''}<div><dt>Nel dettaglio</dt><dd>${d}</dd></div>${e?`<div><dt>Esempio</dt><dd>${e}</dd></div>`:''}</dl>`;
 const day=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
 function duel(tab){const m=live(),r=metr(ms);let v,g,b,risk=[0,0],u=[0,0];const cs=tab==='tavolo'&&cfg?livello(m):0;scena(cs);
  if(tab==='tavolo'&&m&&cfg){const T=tot(m).t;v=T;g=T.map(x=>'Mancano '+Math.max(0,m.lim-x)+' a '+m.lim);b=T.map(x=>x/m.lim);risk=T.map(x=>m.lim-x<=25);u=[0,1].map(p=>risk[p]?-1:T[p]<T[1-p]?1:0)}
@@ -94,14 +96,14 @@ function sheet(m,edit){const T=tot(m);if(!T.rows.length)return'<p class="void">A
  return`<table><thead><tr><th>Mano</th><th class="t">${esc(N(0))}</th><th class="t">${esc(N(1))}</th>${edit?'<th></th>':''}</tr></thead><tbody>${T.rows.map(x=>x.h?`<tr><td><b class="num">${x.i+1}</b></td>${[0,1].map(p=>c(x,p,x.h.w===p&&!x.d[p]?'chiude':sg(x.d[p]))).join('')}${edit?`<td class="x"><button data-ed="${x.i}" aria-label="Correggi la mano ${x.i+1}">Correggi</button></td>`:''}</tr>${(z=>z?`<tr class="mm"><td colspan="4" class="sm">${z}</td></tr>`:'')([EV[x.h.ev]&&x.h.ev!=='tregua'?EV[x.h.ev].n:'',x.h.k>1?'caos ×'+x.h.k:'',x.h.im?'chiusa in mano':'',...[0,1].flatMap(p=>U(x.h,p).map(k=>PW[k].n+' di '+esc(N(p))))].filter(Boolean).concat(edit?esito(x.h):[]).join(', ')+(edit?'':esito(x.h,true).map(t=>'<br>'+t).join('')))}`:`<tr><td class="sm">Missione di ${esc(N(x.p))}</td>${[0,1].map(p=>c(x,p,p===x.p?'−'+x.v:'&nbsp;')).join('')}${edit?'<td></td>':''}</tr>`).join('')}</tbody></table>`}
 function tavolo(){const m=live();$('setup').hidden=!ready||!!cfg;$('nuova').hidden=!cfg||!!m||!ready;$('live').hidden=!cfg||!m;if(!m||!cfg)return;
  const n=m.hands.length+1,sw=[0,1].filter(p=>U(m.cur,p).includes('ma')).length,dl=N((m.first+m.hands.length+sw)%2),e=EV[m.cur.ev],key=m.id+n+(m.cur.ev||''),on=[0,1].flatMap(p=>U(m.cur,p).map(k=>esc(N(p))+': '+PW[k].n));
- $('ev').innerHTML=`<div><p class="sm" style="font-weight:600">Mano ${n}, dà le carte ${esc(dl)}</p><h2>${e?e.n:'Si gioca'}</h2><p>${e?e.d:'Regole classiche, apertura a 40 punti.'}</p></div>${ventaglio(e?e.art:['Js','Qh','Kc'])}${livello(m)?`<p class="on"><b class="cx">Caos ×${1+livello(m)}</b> Chi perde la mano prende ${['','il doppio','il triplo','il quadruplo'][livello(m)]} dei punti.</p>`:''}${on.length?`<p class="on">In gioco: ${on.join(', ')}</p>`:''}`;anticipa(m);
+ $('ev').innerHTML=`<div><p class="sm" style="font-weight:600">Mano ${n}, dà le carte ${esc(dl)}</p><h2>${e?e.n:'Si gioca'}</h2>${e?info('e',m.cur.ev,e.n):''}<p>${e?e.d:'Regole classiche, apertura a 40 punti.'}</p></div>${ventaglio(e?e.art:['Js','Qh','Kc'])}${livello(m)?`<p class="on"><b class="cx">Caos ×${1+livello(m)}</b> Chi perde la mano prende ${['','il doppio','il triplo','il quadruplo'][livello(m)]} dei punti.</p>`:''}${on.length?`<p class="on">In gioco: ${on.join(', ')}</p>`:''}`;anticipa(m);
  if(key!==lastEv){$('ev').classList.remove('deal');void $('ev').offsetWidth;$('ev').classList.add('deal');lastEv=key}else $('ev').classList.remove('deal');
  $('pl').hidden=!m.op.pow&&!m.op.mis;
  $('pl').innerHTML=[0,1].map(p=>{let h=`<div class="carta"><h3 class="${p?'b':'a'}">${esc(N(p))}</h3>`;
   if(m.op.mis){const x=m.cur['s'+p],v=x?premio({...m.cur,['s'+p]:{...x,r:'ok'}},p):0;h+=!x?'<p class="sm soft">La missione segreta arriva dalla prossima mano.</p>':x.r?`<button class="busta fatta" data-bu="${p}"><span class="timbro ${x.r}">${x.r==='ok'?'Riuscita':'Scoperta'}</span><span><b>${x.r==='ok'?'−'+-v:'+'+premio(m.cur,p)} a fine mano</b><small>Tocca per rivedere</small></span></button>`:`<button class="busta" data-bu="${p}"><img src="img/busta-${p}.webp" alt="" width="420" height="285"><span><b>Missione segreta</b><small>Solo per ${esc(N(p))}, vale ${-v}</small></span></button>`}
   if(m.op.pow){const nd=daPescare(m,p),L=m['pw'+p].filter(k=>!used(m,p,k)||(U(m.cur,p).includes(k)&&k!=='re'&&k!=='mu')),out=m['pw'+p].filter(k=>!L.includes(k));
    if(nd)h+=`<button class="go pesca" data-dr="${p}">Pesca un’azione</button>`;
-   h+=L.map(k=>{const act=U(m.cur,p).includes(k);return`<button class="pw ${act?'on':''}" data-az="${k}" data-p="${p}">${icona(k)}<span>${PW[k].n}<small>${act?'In gioco':PW[k].s}</small></span></button>`}).join('')||'<p class="sm soft">Nessuna azione da giocare.</p>';
+   h+=L.map(k=>{const act=U(m.cur,p).includes(k);return`<button class="pw ${act?'on':''}" data-az="${k}" data-p="${p}">${icona(k)}<span>${PW[k].n}<small>${act?'In gioco':PW[k].s}</small></span><i class="ii" aria-hidden="true">i</i></button>`}).join('')||'<p class="sm soft">Nessuna azione da giocare.</p>';
    if(out.length)h+=`<p class="sm soft">Usate: ${out.map(k=>PW[k].n).join(', ')}</p>`}
   return h+'</div>'}).join('');
  {const r=OGNI-m.hands.length%OGNI,c=livello(m),pe=m.op.pow&&[0,1].some(p=>daPescare(m,p)),w=[m.op.pow?'nuova azione a testa':'',m.op.caos&&c<3?'caos ×'+(c+2):''].filter(Boolean).join(' e ');$('prox').hidden=!w&&!pe;
@@ -126,8 +128,8 @@ function render(){const t=tab();TABS.forEach(x=>{$('v-'+x).hidden=x!==t;const a=
 document.querySelectorAll('[data-figs]').forEach(f=>{const{figs:a,p}=f.dataset;f.setAttribute('aria-label','Figura del mazzo '+(+p?'rosso':'blu'));f.innerHTML=Object.keys(FIG).map(k=>`<label><input type="radio" name="${a}f${p}" id="${a}f${p}${k}" value="${k}" ${k===(+p?'regina':'re')?'checked':''}><span>${figura(k,+p,0)}${FIG[k]}</span></label>`).join('')});
 const figOf=(a,p)=>document.querySelector(`[name=${a}f${p}]:checked`).value;
 function fillSet(){if(!cfg)return;[0,1].forEach(p=>{$('c'+p).value=cfg.names[p];$('cf'+p+F(p)).checked=true});$('cim').checked=cfg.im!==false}
-$('evl').innerHTML=Object.values(EV).map(e=>`<div>${ventaglio(e.art)}<div><h3>${e.n}</h3><p>${e.d}</p></div></div>`).join('');
-$('pwl').innerHTML=Object.keys(PW).map(k=>`<div>${icona(k)}<div><h3>${PW[k].n}</h3><p>${PW[k].d}</p></div></div>`).join('');
+$('evl').innerHTML=Object.entries(EV).map(([k,e])=>`<div>${ventaglio(e.art)}<div><h3>${e.n}</h3><p>${e.d}</p></div>${info('e',k,e.n)}</div>`).join('');
+$('pwl').innerHTML=Object.keys(PW).map(k=>`<div>${icona(k)}<div><h3>${PW[k].n}</h3><p>${PW[k].d}</p></div>${info('p',k,PW[k].n)}</div>`).join('');
 $('conta').textContent=ogniMissione.length;
 $('pts').innerHTML=[['7c','Dal 2 al 10: il loro valore'],['Qh','J, Q e K: 10 punti'],['As','Asso: 11 punti'],['JJ','Jolly: 25 punti']].map(x=>`<div><svg viewBox="0 0 56 80" aria-hidden="true">${carta(x[0])}</svg>${x[1]}</div>`).join('');
 
@@ -144,7 +146,7 @@ function drawH(){const m=ms.find(x=>x.id===H.id);if(!m)return $('dm').close();co
  $('left').firstChild.textContent=k?'Carte rimaste a '+N(l):'Carte rimaste all’altro';
  /* poteri disponibili per chi ha chiuso e per chi ha perso */
  const av=k&&m.op.pow?[0,1].flatMap(p=>m['pw'+p].filter(x=>qd(x)===(p===H.w?'chiude':'perde')&&!used(m,p,x,H.i)).map(x=>[p,x])):[];H.us=H.us.filter(x=>av.some(a=>a[1]===x)&&(cards()||!CARTE.includes(x)));
- const ak=H.w+av.join();if($('hpw').dataset.k!==ak){$('hpw').dataset.k=ak;$('hpw').innerHTML=av.map(([p,x])=>`<label class="tog"><input type="checkbox" id="hu-${x}" data-us="${x}"><span><b>${esc(N(p))} usa ${PW[x].n}</b><span class="soft sm"></span></span></label>`).join('')}
+ const ak=H.w+av.join();if($('hpw').dataset.k!==ak){$('hpw').dataset.k=ak;$('hpw').innerHTML=av.map(([p,x])=>`<div class="togi"><label class="tog"><input type="checkbox" id="hu-${x}" data-us="${x}"><span><b>${esc(N(p))} usa ${PW[x].n}</b><span class="soft sm"></span></span></label>${info('p',x,PW[x].n)}</div>`).join('')}
  $('hpw').querySelectorAll('input').forEach(i=>{const x=i.dataset.us,off=CARTE.includes(x)&&!cards();i.checked=H.us.includes(x);i.disabled=off;i.nextSibling.lastChild.textContent=off?'Tocca le carte qui sopra per usarlo.':PW[x].d});
  const ul=H.us.filter(x=>qd(x)==='perde'),uz=H.us.filter(x=>qd(x)==='chiude');if(cards()){H.p=conta(H.c,H.ev,ul,uz);$('hp').value=H.p}
  $('keys').innerHTML=KEYS.map(x=>`<button type="button" data-k="${x}" class="${x==='J'?'j':'AF357 9'.includes(x)?'r':''}" aria-label="${kn(x)}, ${val(x,H.ev,ul,uz)} punti">${kn(x)}${H.c[x]?`<i>${H.c[x]}</i>`:''}</button>`).join('');
@@ -190,9 +192,11 @@ $('dati').onsubmit=e=>{e.preventDefault();if(!can())return;let d;try{d=JSON.pars
 function apri(h,cls=''){$('ds').className=cls;$('dsc').innerHTML=h;if(!$('ds').open)$('ds').showModal();$('ds').scrollTop=0}
 function busta(p){const m=live(),x=m?.cur['s'+p];if(!x)return;const o={...m.cur},v=r=>{const z=premio({...o,['s'+p]:{...x,r}},p);return z<0?'−'+-z:z?'+'+z:'0'},acc=1+(m.cur.ev==='occhi')+U(m.cur,1-p).includes('dt');
  apri(`<div class="foglio"><p class="sm"><b>Solo per ${esc(N(p))}</b></p><p class="testo">${testoM(x.i,p)}</p></div>${x.r?`<p class="centro"><b>${x.r==='ok'?'Riuscita':'Scoperta'}: ${v(x.r)} a fine mano.</b></p><button data-es="" data-p="${p}">Non è andata così, annulla</button>`:`<div class="act"><button class="ok" data-es="ok" data-p="${p}">Riuscita<small>${v('ok')} punti</small></button><button class="ko" data-es="ko" data-p="${p}">Mi ha scoperto<small>${v('ko')} punti</small></button></div><p class="sm soft">Vale entro la fine della mano e non puoi chiederlo apertamente. ${esc(N(1-p))} ha ${acc===1?'una sola accusa':acc+' accuse'}: se sbaglia, ${acc===1?'l’ha persa':'ne perde una'}.</p>`}<button data-x>Richiudi la busta</button>`,'bb'+p)}
-function azione(p,k,nuova){const m=live(),w=PW[k],act=U(m.cur,p).includes(k);apri(`<div class="grande">${icona(k)}</div><h2>${w.n}</h2><p>${w.d}</p>${nuova?`<p class="soft">È la nuova azione di ${esc(N(p))}.</p>`:''}${w.q==='mano'?`<button class="go" data-pw="${k}" data-p="${p}">${act?'Ritirala':'Gioca adesso'}</button>`:`<p class="nota">La attivi mentre segnate la mano, se ${w.q==='perde'?'hai perso':'hai chiuso'}.</p>`}<button data-x>${nuova?'Tienila da parte':'Chiudi'}</button>`,'az')}
-addEventListener('click',e=>{const b=e.target.closest('button[data-pw],button[data-az],button[data-bu],button[data-es],button[data-dr],button[data-ed],button[data-del],button[data-reopen],button[data-again],button[data-x]');if(!b)return;const d=b.dataset,L=live(),m=L&&clone(L),p=+d.p;
- if('x'in d)return b.closest('dialog').close();if(!can())return;
+/* la «i»: solo spiegazione, senza comandi */
+function dettaglio(t,k){const e=t==='e'?EV[k]:PW[k];if(!e)return;const x=t==='e'?[null,...SPIEGA_EV[k]]:SPIEGA_PW[k];apri(`${t==='e'?`<div class="grandec">${ventaglio(e.art)}</div>`:`<div class="grande">${icona(k)}</div>`}<h2>${e.n}</h2><p>${e.d}</p>${spiega(...x)}<button data-x>Chiudi</button>`,'az')}
+function azione(p,k,nuova){const m=live(),w=PW[k],act=U(m.cur,p).includes(k);apri(`<div class="grande">${icona(k)}</div><h2>${w.n}</h2><p>${w.d}</p>${spiega(...SPIEGA_PW[k])}${nuova?`<p class="soft">È la nuova azione di ${esc(N(p))}.</p>`:''}${w.q==='mano'?`<button class="go" data-pw="${k}" data-p="${p}">${act?'Ritirala':'Gioca adesso'}</button>`:`<p class="nota">La attivi mentre segnate la mano, se ${w.q==='perde'?'hai perso':'hai chiuso'}.</p>`}<button data-x>${nuova?'Tienila da parte':'Chiudi'}</button>`,'az')}
+addEventListener('click',e=>{const b=e.target.closest('button[data-pw],button[data-az],button[data-bu],button[data-es],button[data-dr],button[data-ed],button[data-del],button[data-reopen],button[data-again],button[data-in],button[data-x]');if(!b)return;const d=b.dataset,L=live(),m=L&&clone(L),p=+d.p;
+ if('x'in d)return b.closest('dialog').close();if(d.in)return dettaglio(d.in[0],d.in.slice(1));if(!can())return;
  if(d.bu)return busta(+d.bu);if(d.az)return azione(p,d.az);
  if('es'in d&&m){m.cur['s'+p].r=d.es||null;$('ds').close();put(m);return d.es&&toast(d.es==='ok'?'Missione riuscita, '+N(1-p)+' non ha capito niente.':N(1-p)+' ha smascherato la missione.')}
  if(d.dr&&m){const q=+d.dr;if(!daPescare(m,q))return;const k=rnd(azioni(m.op).filter(x=>!m['pw'+q].includes(x)));m['pw'+q].push(k);m['dr'+q]++;put(m);return azione(q,k,true)}
@@ -236,7 +240,7 @@ function accesso(st){$('acc').hidden=st==='dentro';$('acct').textContent=st==='f
 async function sito(){navigator.storage?.persist?.().catch(()=>{});
  if(location.protocol==='https:'||location.hostname==='localhost'){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);await operaio()}
  const gia=ls.get(ONL);if(gia)nota('Carico le vostre partite…');else{collega(locale());accesso('solo')}
- try{C=await(window.nuvolaProva||import('./nuvola.js?v=7'))}catch{if(gia)nota('Serve la rete per ritrovare le vostre partite. Riprova tra poco.');return}
+ try{C=await(window.nuvolaProva||import('./nuvola.js?v=8'))}catch{if(gia)nota('Serve la rete per ritrovare le vostre partite. Riprova tra poco.');return}
  $('accb').disabled=false;
  C.utente(async u=>{if(!u){dentro=null;if(ls.get(ONL)){stacca();db=null;ready=false;cfg=null;ms=[];nota('');render();accesso('fuori')}return}
   if(entrando)return;dentro=u.email;if(ls.get(ONL))apriOnline();else await unisci()})}

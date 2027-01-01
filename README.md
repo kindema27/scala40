@@ -51,6 +51,7 @@ Le missioni nuove vanno in fondo al loro elenco: la posizione serve a ricordare 
 | `index.html` | Struttura della pagina |
 | `style.css` | Aspetto |
 | `mazzi.js` | Imprevisti, azioni, medaglie |
+| `spiegazioni.js` | Spiegazioni lunghe di imprevisti e azioni |
 | `missioni.js` | Missioni segrete |
 | `figure.js` | Carte e icone |
 | `app.js` | Calcoli, comandi e salvataggio |
