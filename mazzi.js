@@ -5,6 +5,8 @@
      mult   moltiplica i punti di chi perde        closer  punti tolti a chi chiude
      jolly, ace, fig, num, low   valore delle carte rimaste (low = dal 2 al 5)
      flat   ogni carta vale uguale                 min, cap  minimo e massimo della mano
+     set    valore di singole carte, come {7:20}   mm     moltiplica i punti delle missioni
+     need   'mis' se serve che le missioni siano attive
      art    carte disegnate sull'imprevisto, come ['7c','8c'] (s h d c = semi, JJ = jolly, ## = dorso) */
 const EV={
  tregua:{n:'Tregua',d:'Nessun imprevisto: si gioca come sempre.',art:['7c','8c','9c']},
@@ -33,13 +35,37 @@ const EV={
  scambio:{n:'Scambio coperto',d:'Prima di iniziare passatevi una carta coperta a vostra scelta.',art:['##','##']},
  corta:{n:'Mano corta',d:'Si gioca con 11 carte a testa invece di 13.',art:['##','11']},
  lunga:{n:'Mano lunga',d:'Si gioca con 15 carte a testa invece di 13.',art:['##','##','15']},
- proprie:{n:'Ognuno per sé',d:'Si attaccano carte solo alle proprie combinazioni.',art:['Jd','Qd','Kd']}
+ proprie:{n:'Ognuno per sé',d:'Si attaccano carte solo alle proprie combinazioni.',art:['Jd','Qd','Kd']},
+ posta:{n:'Posta alta',d:'I punti di chi perde aumentano della metà.',mult:1.5,art:['Kh','×1,5']},
+ dispari:{n:'Dispari gratis',d:'I 3, 5, 7 e 9 rimasti in mano non contano.',set:{3:0,5:0,7:0,9:0},art:['3h','7s','9d']},
+ pari:{n:'Pari gratis',d:'I 2, 4, 6, 8 e 10 rimasti in mano non contano.',set:{2:0,4:0,6:0,8:0,10:0},art:['2s','6h','8c']},
+ sette:{n:'Sette maledetto',d:'Ogni 7 rimasto in mano costa 20 punti.',set:{7:20},art:['7s','7h','7c']},
+ dieci:{n:'Dieci svalutati',d:'Ogni 10 rimasto in mano vale un punto solo.',set:{10:1},art:['10h','10c','1']},
+ tassa:{n:'Tassa di chiusura',d:'Anche chi chiude prende 5 punti.',closer:-5,art:['Ac','+5']},
+ doppiog:{n:'Doppio gioco',d:'Le missioni segrete di questa mano valgono il doppio.',mm:2,need:'mis',art:['##','Qs','×2']},
+ occhi:{n:'Occhi aperti',d:'In questa mano avete due accuse a testa per smascherare la missione dell’altro.',need:'mis',art:['Qd','Jc','2']},
+ spia:{n:'Mazzo scoperto',d:'La prima carta del mazzo resta sempre girata: vedete tutti e due che cosa si pesca.',art:['##','Jh']},
+ rapida:{n:'Mano rapida',d:'Venti secondi per turno. Chi sfora pesca una carta in più.',art:['5c','6c','20″']},
+ tempo:{n:'Mano a tempo',d:'Dopo dieci turni a testa ci si ferma: chi ha meno punti in mano conta come se avesse chiuso.',art:['##','10′']},
+ uscita:{n:'Doppio scarto',d:'Nel turno in cui apri puoi scartare due carte invece di una.',art:['4c','9h']},
+ scelta:{n:'Scarti a scelta',d:'Dagli scarti si può prendere una delle ultime due carte.',art:['8d','Qc']},
+ unjolly:{n:'Un jolly a testa',d:'Ognuno può calare un solo jolly in tutta la mano.',art:['1','JJ']},
+ fermi:{n:'Jolly incollati',d:'I jolly sul tavolo non si possono recuperare.',art:['6s','JJ','8s']},
+ liberi:{n:'Jolly liberi',d:'Chi recupera un jolly può tenerlo in mano invece di rigiocarlo subito.',art:['##','JJ']},
+ obbligo:{n:'Niente attese',d:'Chi ha i punti per aprire deve farlo subito.',art:['9s','10s','Js']},
+ attesa:{n:'Partenza lenta',d:'Nessuno può aprire nei primi tre turni.',art:['##','2h','3']},
+ anello:{n:'Scala ad anello',d:'L’asso lega il re e il 2: vale anche K, A, 2.',art:['Kd','Ad','2d']},
+ staffetta:{n:'Staffetta',d:'Dopo il terzo turno passatevi due carte coperte a vostra scelta.',art:['##','##','2']},
+ mercato:{n:'Mercato',d:'Girate tre carte accanto al mazzo. Una volta nella mano, al posto di pescare, puoi prenderne una.',art:['4s','Jd','Ah']},
+ ultime:{n:'Ultime due',d:'Chi resta con due carte deve dirlo. Se l’altro se ne accorge prima, ne pesca una.',art:['3d','Kc']},
+ niente:{n:'Attacchi sospesi',d:'Nei primi cinque turni non si attaccano carte alle combinazioni sul tavolo.',art:['5h','6h','7h']},
+ inizio:{n:'Inizia chi dà',d:'In questa mano gioca per primo chi ha dato le carte.',art:['As','##']}
 };
 
-/* Poteri. q dice quando si usano: 'mano' durante la mano, 'perde' o 'chiude' mentre si segnano i punti */
+/* Azioni. need dice che cosa deve essere attivo ('ev' imprevisti, 'mis' missioni); q dice quando si usano: 'mano' durante la mano, 'perde' o 'chiude' mentre si segnano i punti */
 const PW={
  x2:{n:'Raddoppio',q:'mano',t:'×2',s:'Prima di vedere le carte',d:'Lo dichiari prima di guardare le carte: chi perde la mano prende il doppio, te compreso.'},
- re:{n:'Nuova carta',q:'mano',i:'giro',s:'Cambia l’imprevisto',d:'Scarti l’imprevisto della mano e ne peschi un altro.'},
+ re:{n:'Nuova carta',q:'mano',need:'ev',i:'giro',s:'Cambia l’imprevisto',d:'Scarti l’imprevisto della mano e ne peschi un altro.'},
  ma:{n:'Mazziere',q:'mano',i:'mazzo',s:'Scambia chi dà le carte',d:'In questa mano dà le carte l’altro giocatore, quindi cambia anche chi inizia.'},
  ap:{n:'Apertura leggera',q:'mano',t:'30',s:'Apri con 30 punti',d:'In questa mano a te bastano 30 punti per aprire.'},
  ri:{n:'Ripescata',q:'mano',i:'torna',s:'Ripeti una pescata',d:'Una volta nella mano rimetti in fondo al mazzo la carta appena pescata e ne prendi un’altra.'},
@@ -47,37 +73,24 @@ const PW={
  sc:{n:'Scarto pesante',q:'perde',i:'scarto',s:'Se perdi: via la più alta',d:'Se perdi la mano, la carta più pesante che ti è rimasta non conta.'},
  jo:{n:'Jolly leggero',q:'perde',i:'jolly',s:'Se perdi: jolly a 10',d:'Se perdi la mano, i jolly che ti sono rimasti valgono 10 punti.'},
  bo:{n:'Bottino',q:'chiude',t:'−10',s:'Se chiudi: −10 a te',d:'Se chiudi la mano togli 10 punti dal tuo totale.'},
- co:{n:'Colpo grosso',q:'chiude',t:'+10',s:'Se chiudi: +10 all’altro',d:'Se chiudi la mano l’altro prende 10 punti in più.'}
-};
-
-/* Missioni: testo e punti che tolgono dal totale (5 facile, 10 media, 15 difficile) */
-const MI={
- scale:['Apri calando soltanto scale.',10],
- nojolly:['Chiudi una mano senza aver usato jolly.',10],
- poker:['Cala un poker: quattro carte uguali di semi diversi.',10],
- lunga:['Metti sul tavolo una scala di almeno sei carte.',10],
- ruba:['Recupera un jolly dal tavolo mettendo la carta giusta.',10],
- tre:['Attacca tre carte nello stesso turno.',5],
- due:['Chiudi due mani di fila.',10],
- dieci:['Chiudi quando l’altro ha ancora dieci o più carte.',15],
- sessanta:['Apri con almeno 60 punti.',10],
- figura:['Chiudi scartando una figura.',5],
- primo:['Apri per primo in due mani di fila.',5],
- asso:['Chiudi scartando un asso.',10],
- presto:['Apri entro il tuo terzo turno.',10],
- preciso:['Apri con un totale tra 40 e 43 punti.',5],
- alto:['Cala una scala che finisce con l’asso: Q, K, A.',5],
- basso:['Cala una scala che parte dall’asso: A, 2, 3.',5],
- trisfig:['Cala un tris di figure.',5],
- trisassi:['Cala un tris di assi.',10],
- duetris:['Cala due tris nella stessa mano.',5],
- stesso:['Cala due scale dello stesso seme nella stessa mano.',15],
- leggero:['Perdi una mano con 10 punti o meno.',5],
- peso:['Chiudi lasciando all’altro almeno 50 punti.',10],
- ospite:['Attacca due carte alle combinazioni dell’altro nella stessa mano.',5],
- lampo:['Chiudi entro due turni dalla tua apertura.',10],
- secondo:['Chiudi una mano in cui l’altro ha aperto prima di te.',5],
- inmano:['Chiudi in mano, senza aver aperto prima.',15]
+ co:{n:'Colpo grosso',q:'chiude',t:'+10',s:'Se chiudi: +10 all’altro',d:'Se chiudi la mano l’altro prende 10 punti in più.'},
+ te:{n:'Paracadute',q:'perde',t:'25',s:'Se perdi: al massimo 25',d:'Se perdi la mano prendi al massimo 25 punti.'},
+ fi:{n:'Figure leggere',q:'perde',i:'corona',s:'Se perdi: J Q K a 5',d:'Se perdi la mano, le figure che ti sono rimaste valgono 5 punti.'},
+ al:{n:'Assi leggeri',q:'perde',t:'A1',s:'Se perdi: assi a 1',d:'Se perdi la mano, gli assi che ti sono rimasti valgono un punto.'},
+ rb:{n:'Rimbalzo',q:'perde',i:'rimbalzo',s:'Se perdi: 10 all’altro',d:'Se perdi la mano, 10 dei tuoi punti li prende chi ha chiuso.'},
+ mi:{n:'Pugno duro',q:'chiude',t:'30',s:'Se chiudi: minimo 30',d:'Se chiudi la mano l’altro prende almeno 30 punti.'},
+ tr:{n:'Jolly amaro',q:'chiude',i:'jolly',s:'Se chiudi: jolly a 50',d:'Se chiudi la mano, ogni jolly rimasto all’altro gli costa 50 punti.'},
+ sb:{n:'Sbirciata',q:'mano',i:'occhio',s:'Guarda la prima del mazzo',d:'Una volta nella mano guardi la prima carta del mazzo prima di decidere da dove pescare.'},
+ cm:{n:'Cambio carte',q:'mano',t:'2',s:'Cambia due carte',d:'Prima di iniziare rimetti due carte nel mazzo e ne peschi altre due.'},
+ sp:{n:'Spia',q:'mano',i:'lente',s:'Guarda una carta dell’altro',d:'Scegli a caso una carta dalla mano dell’altro, guardala e restituiscila.'},
+ bl:{n:'Scarti chiusi',q:'mano',i:'stop',s:'Blocca gli scarti un turno',d:'Nel prossimo turno l’altro non può pescare dagli scarti.'},
+ ds:{n:'Doppio scarto',q:'mano',i:'scarto',s:'Scarta due carte',d:'Una volta nella mano, dopo aver aperto, scarti due carte nello stesso turno.'},
+ pe:{n:'Pesca doppia',q:'mano',i:'mazzo',s:'Pesca due, tieni una',d:'Una volta nella mano peschi due carte dal mazzo, ne tieni una e rimetti l’altra in fondo.'},
+ sf:{n:'Scambio forzato',q:'mano',i:'scambio',s:'Scambia una carta',d:'Dai all’altro una carta coperta a tua scelta e ne prendi una a caso dalla sua mano.'},
+ mu:{n:'Missione nuova',q:'mano',need:'mis',i:'busta',s:'Cambia la tua missione',d:'Butti via la tua missione segreta di questa mano e ne peschi un’altra.'},
+ dt:{n:'Investigatore',q:'mano',need:'mis',i:'lente',s:'Un’accusa in più',d:'In questa mano hai un’accusa in più per smascherare la missione dell’altro.'},
+ mp:{n:'Missione doppia',q:'mano',need:'mis',t:'×2',s:'Missione a punti doppi',d:'La tua missione di questa mano vale il doppio, sia se riesce sia se ti scopre.'},
+ im:{n:'Faccia tosta',q:'mano',need:'mis',i:'maschera',s:'Se ti scopre: zero punti',d:'Se in questa mano l’altro scopre la tua missione, non prendi punti.'}
 };
 
 const IDEE=['Chi perde cucina la prossima cena','Chi vince riceve la colazione a letto','Chi perde fa un massaggio di dieci minuti','Chi vince sceglie il film','Chi perde lava i piatti per due giorni','Chi perde offre il gelato','Chi vince sceglie la musica in macchina','Chi perde prepara il caffè per una settimana','Chi perde organizza la prossima uscita','Chi vince salta un turno di pulizie'];
@@ -91,8 +104,10 @@ const MED=[
  ['Mitraglia','Chiudi cinque mani di fila.','hmax',5],
  ['Colpo secco','Chiudi in mano per tre volte.','im',3],
  ['Mazzata','Fai prendere all’altro 80 punti in una mano sola.','maz',80],
- ['Agente segreto','Completa cinque missioni.','mis',5],
- ['Senza rete','Vinci una partita con i poteri attivi senza usarne nessuno.','solo',1],
+ ['Agente segreto','Porta a termine 15 missioni segrete.','mis',15],
+ ['Occhio di lince','Smaschera 10 missioni dell’altro.','sma',10],
+ ['Faccia da poker','Cinque missioni riuscite di fila senza farti scoprire.','pmax',5],
+ ['Senza rete','Vinci una partita con le azioni attive senza usarne nessuna.','solo',1],
  ['Maratona','Vinci una partita di almeno 12 mani.','mar',1],
  ['Veterano','Vinci 25 partite.','w',25],
  ['Centurione','Chiudi 100 mani.','hc',100]
@@ -100,6 +115,6 @@ const MED=[
 const GARE=[
  ['Gara delle chiusure','Vince il mese chi chiude più mani.','hc'],
  ['Gara delle mazzate','Vince il mese chi lascia all’altro più punti in totale.','giv'],
- ['Gara delle missioni','Vince il mese chi completa più missioni segrete.','mis'],
+ ['Gara delle missioni','Vince il mese chi porta a termine più missioni segrete.','mis'],
  ['Gara dei colpi secchi','Vince il mese chi chiude più volte in mano.','im']
 ];

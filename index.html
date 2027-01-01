@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Segnapunti Scala 40</title>
-<meta name="claude:search" content="Segnapunti per la Scala 40 in due. Si segnano le mani, i punti rimasti e le partite, con carte imprevisto, poteri, missioni segrete, pegni, medaglie e gara del mese. Un tavolo di legno con due figure illustrate, blu contro rossa, che cambiano espressione secondo il punteggio. Score keeper, tracker di carte, ramino, rummy.">
-<meta name="description" content="Segnapunti per la Scala 40 in due, con imprevisti, poteri e missioni segrete.">
-<meta name="theme-color" content="#38211a">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Rokkitt:wght@700;800&display=swap">
+<meta name="claude:search" content="Segnapunti per la Scala 40 in due. Si segnano le mani, i punti rimasti e le partite, con carte imprevisto, azioni, missioni segrete a ogni mano, pegni, medaglie e gara del mese. Due diorami in rilievo sotto un cielo a retino, con personaggi modellati, blu contro rosso, che cambiano espressione secondo il punteggio. Score keeper, tracker di carte, ramino, rummy.">
+<meta name="description" content="Segnapunti per la Scala 40 in due, con imprevisti, azioni e missioni segrete.">
+<meta name="theme-color" content="#266894">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&family=Rokkitt:wght@800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><h1><svg viewBox="0 0 100 82" aria-hidden="true"><path d="M20 66C6 58 4 40 10 28c8 4 18 10 24 20C34 30 42 16 50 8c8 8 16 22 16 40 6-10 16-16 24-20 6 12 4 30-10 38z" fill="#e23a52"/><path d="M50 8c8 8 16 22 16 40 6-10 16-16 24-20 6 12 4 30-10 38H50z" fill="#4a6de0"/><path d="M18 64h64l-3 14H21z" fill="#ffd02e"/><g fill="#ffd02e"><circle cx="10" cy="27" r="7"/><circle cx="50" cy="9" r="7"/><circle cx="90" cy="27" r="7"/></g></svg>Scala 40</h1>
+<header class="top"><h1><img src="img/cappello.webp" alt="" width="260" height="260">Scala 40</h1>
 <nav aria-label="Sezioni"><a href="#tavolo">Tavolo</a><a href="#storico">Storico</a><a href="#sfide">Sfide</a><a href="#regole">Regole</a></nav></header>
 <div id="note" role="status">Carico le vostre partite…</div>
 
 <section class="duel" id="duel" aria-label="Punteggio">
-<div class="side" id="k0"><div class="art" id="f0"></div><div class="info"><div class="who"><svg viewBox="0 0 24 24" fill="#1f3fa8" aria-hidden="true"><path d="M12 1C9 6 2 9 2 14.500a5 5 0 0 0 8.600 3.400L8.500 23h7l-2.100-5.100A5 5 0 0 0 22 14.500C22 9 15 6 12 1z"/></svg><span id="n0">Mazzo blu</span></div><div class="big num" id="s0">0</div><div><div class="gap" id="g0"></div><div class="bar" id="b0"><i style="width:0"></i></div></div></div></div>
-<div class="side" id="k1"><div class="art" id="f1"></div><div class="info"><div class="who"><svg viewBox="0 0 24 24" fill="#c1122f" aria-hidden="true"><path d="M12 22C6 17 1.500 13 1.500 8A5.500 5.500 0 0 1 12 5.500 5.500 5.500 0 0 1 22.500 8c0 5-4.500 9-10.500 14z"/></svg><span id="n1">Mazzo rosso</span></div><div class="big num" id="s1">0</div><div><div class="gap" id="g1"></div><div class="bar" id="b1"><i style="width:0"></i></div></div></div></div>
+<div class="side" id="k0"><div class="vetrina" id="f0"><img class="fondo" src="img/fondo-0.webp" alt="" width="900" height="760"><img class="raggi" src="img/sole.webp" alt="" width="420" height="420"><div class="posa"></div></div><img class="fronde" src="img/fronde-0.webp" alt="" width="900" height="760"><div class="info"><div class="who"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1C9 6 2 9 2 14.500a5 5 0 0 0 8.600 3.400L8.500 23h7l-2.100-5.100A5 5 0 0 0 22 14.500C22 9 15 6 12 1z"/></svg><span id="n0">Mazzo blu</span></div><div class="big num" id="s0">0</div><div><div class="gap" id="g0"></div><div class="bar" id="b0"><i style="width:0"></i></div></div></div></div>
+<div class="side" id="k1"><div class="vetrina" id="f1"><img class="fondo" src="img/fondo-1.webp" alt="" width="900" height="760"><img class="raggi" src="img/sole.webp" alt="" width="420" height="420"><div class="posa"></div></div><img class="fronde" src="img/fronde-1.webp" alt="" width="900" height="760"><div class="info"><div class="who"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22C6 17 1.500 13 1.500 8A5.500 5.500 0 0 1 12 5.500 5.500 5.500 0 0 1 22.500 8c0 5-4.500 9-10.500 14z"/></svg><span id="n1">Mazzo rosso</span></div><div class="big num" id="s1">0</div><div><div class="gap" id="g1"></div><div class="bar" id="b1"><i style="width:0"></i></div></div></div></div>
 </section>
 
 <main>
@@ -31,12 +31,13 @@
 <fieldset><legend>Perde chi arriva a</legend><div class="seg"><label><input type="radio" name="lim" id="l101" value="101" checked><span>101</span></label><label><input type="radio" name="lim" id="l201" value="201"><span>201</span></label><label><input type="radio" name="lim" id="l301" value="301"><span>301</span></label></div></fieldset>
 <div class="stakes"><label class="f">Posta in palio<input id="stake" maxlength="80" autocomplete="off" placeholder="Chi perde…"></label><button type="button" id="idea">Pesca un’idea</button></div>
 <div><label class="tog"><input type="checkbox" id="o-ev" checked><span><b>Imprevisti</b><span class="soft sm">Una carta per ogni mano cambia le regole o i punti.</span></span></label>
-<label class="tog"><input type="checkbox" id="o-pow" checked><span><b>Poteri</b><span class="soft sm">Tre a testa, pescati a sorte. Ciascuno vale una volta.</span></span></label>
-<label class="tog"><input type="checkbox" id="o-mis" checked><span><b>Missioni segrete</b><span class="soft sm">Una a testa. Chi la completa toglie da 5 a 15 punti.</span></span></label></div>
+<label class="tog"><input type="checkbox" id="o-pow" checked><span><b>Azioni</b><span class="soft sm">Tre a testa, e una nuova ogni 5 mani. Ciascuna vale una volta.</span></span></label>
+<label class="tog"><input type="checkbox" id="o-mis" checked><span><b>Missioni segrete</b><span class="soft sm">Una nuova a ogni mano, da fare all’altro senza farsi scoprire.</span></span></label></div>
 <button class="go">Inizia la partita</button></form>
 
 <div id="live" hidden><div class="ev" id="ev"></div>
 <button class="go" id="seg">Segna la mano</button>
+<div class="prox" id="prox"></div>
 <div class="pl" id="pl"></div>
 <div class="carta"><h2 style="margin-bottom:8px">Le mani giocate</h2><div id="sheet"></div>
 <div class="foot" style="margin-top:12px"><p id="posta"></p><button class="lnk" id="quit">Annulla la partita</button></div></div></div>
@@ -60,9 +61,11 @@
 <section class="v" id="v-regole" hidden>
 <div class="carta"><h2>Come si contano i punti</h2><p>Chi chiude segna zero. L’altro somma le carte che ha ancora in mano. Perde chi arriva per primo al limite della partita.</p>
 <div class="pts" id="pts"></div></div>
-<div class="carta"><h2>Poteri</h2><p>A inizio partita ne ricevete tre a testa. Ognuno si usa una volta sola. Se più raddoppi cadono nella stessa mano, i punti non superano mai il triplo.</p><div class="deck p" id="pwl"></div></div>
+<div class="carta"><h2>Azioni</h2><p>A inizio partita ne ricevete tre a testa, e ogni 5 mani giocate ne pescate una nuova. Ognuna si usa una volta sola. Se più raddoppi cadono nella stessa mano, i punti non superano mai il triplo.</p><div class="deck p" id="pwl"></div></div>
 <div class="carta"><h2>Imprevisti</h2><p>Se ne scopre uno prima di ogni mano. Quelli che toccano i punti entrano nel conto da soli.</p><div class="deck" id="evl"></div></div>
-<div class="carta"><h2>Missioni segrete</h2><p>La leggi di nascosto e, quando la completi, la mostri all’altro. Più è difficile, più punti toglie dal tuo totale.</p><div class="deck m" id="mil"></div></div>
+<div class="carta"><h2>Missioni segrete</h2><p>A ogni mano ricevete una busta a testa con una cosa da far fare, dire o credere all’altro. Con le carte c’entra poco o niente.</p>
+<ul class="reg"><li><b>Se riesce</b> e l’altro non se ne accorge, togli i punti della busta.</li><li><b>Se ti scopre</b> mentre ci provi, quei punti li prendi.</li><li><b>Se non ci provi</b> non succede niente.</li><li><b>Una sola accusa per mano:</b> chi sospetta dice «è la missione!». Se sbaglia, per quella mano non può più accusare.</li><li><b>Non vale</b> chiedere apertamente di fare la cosa, o spiegare il perché.</li></ul>
+<p>Nel mazzo ce ne sono <b id="conta"></b>. Prima escono quelle mai viste, poi ricominciano dalle più vecchie. Qui non le trovate scritte, per non rovinarvi la sorpresa.</p></div>
 <form id="set" class="carta"><h2>Impostazioni</h2><div class="two"><div><label class="f"><span class="a">Mazzo blu</span><input id="c0" maxlength="16" required autocomplete="off"></label><fieldset class="figs" data-figs="c" data-p="0"></fieldset></div><div><label class="f"><span class="b">Mazzo rosso</span><input id="c1" maxlength="16" required autocomplete="off"></label><fieldset class="figs" data-figs="c" data-p="1"></fieldset></div></div>
 <label class="tog"><input type="checkbox" id="cim" checked><span><b>La chiusura in mano vale doppio</b><span class="soft sm">Chi cala tutte le carte in un colpo solo, senza aver aperto prima, raddoppia i punti dell’altro.</span></span></label><button class="go">Salva</button></form>
 <form id="dati" class="carta"><h2>I vostri dati</h2><p id="dove"></p><button type="button" id="copia">Copia tutti i dati</button>
@@ -75,14 +78,18 @@
 <div style="display:grid;gap:12px"><p id="left"><b>Carte rimaste all’altro</b></p><div class="keys" id="keys"></div></div>
 <div class="sum"><input id="hp" type="number" inputmode="numeric" min="0" max="500" aria-label="Punti rimasti in mano" placeholder="0"><div><p class="sm soft">Tocca le carte oppure scrivi il totale.</p><button type="button" class="lnk" id="clr">Azzera le carte</button></div></div>
 <div><label class="tog"><input type="checkbox" id="him"><span><b>Chiusura in mano</b><span class="soft sm" id="imd"></span></span></label><div id="hpw"></div></div>
+<div id="hms" class="two"><fieldset><legend></legend><div class="seg tre"><label><input type="radio" name="hm0" id="hm0" value="" data-p="0"><span>No</span></label><label><input type="radio" name="hm0" id="hm0ok" value="ok" data-p="0"><span>Riuscita</span></label><label><input type="radio" name="hm0" id="hm0ko" value="ko" data-p="0"><span>Scoperta</span></label></div></fieldset><fieldset><legend></legend><div class="seg tre"><label><input type="radio" name="hm1" id="hm1" value="" data-p="1"><span>No</span></label><label><input type="radio" name="hm1" id="hm1ok" value="ok" data-p="1"><span>Riuscita</span></label><label><input type="radio" name="hm1" id="hm1ko" value="ko" data-p="1"><span>Scoperta</span></label></div></fieldset></div>
 <p id="prev" aria-live="polite"></p>
 <div class="act"><button type="button" id="hx">Annulla</button><button class="go">Salva la mano</button></div>
 <button type="button" class="lnk" id="hdel" hidden>Elimina questa mano</button></form></dialog>
+<dialog id="ds"><div id="dsc"></div></dialog>
 <dialog id="dr"><div id="drc"></div></dialog>
 <dialog id="dc"><div><h3 id="dct"></h3><div class="act"><button id="dcn">No, torna indietro</button><button class="go" id="dcy"></button></div></div></dialog>
+<footer aria-hidden="true"></footer>
 <div id="toast" role="status" hidden></div>
 
 <script src="mazzi.js"></script>
+<script src="missioni.js"></script>
 <script src="figure.js"></script>
 <script src="app.js"></script>
 </body>
