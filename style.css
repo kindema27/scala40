@@ -124,9 +124,9 @@ td .num{font-size:27px;display:block}td.t,th.t{text-align:right;width:21%}td but
 .void{background:var(--cava);border-radius:20px;padding:18px;box-shadow:var(--giu)}
 
 /* la «i» che apre la spiegazione: bersaglio da 44px, segno più piccolo */
-.info,.info:active{background:none;box-shadow:none;min-height:44px;width:44px;padding:0;display:inline-grid;place-items:center;flex:none;transform:none}
-.info span,.ii{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:800 17px/1 Rokkitt,serif;background:var(--tasto);color:var(--ink);box-shadow:var(--su1)}.ii{width:21px;height:21px;font-size:14px;position:absolute;left:36px;top:calc(50% + 8px);background:#1d1a22;color:#fff;box-shadow:0 1px 3px #0007}
-.pw{position:relative}.ev .info{position:absolute;top:10px;right:10px;z-index:1}.ev .info span{background:#2a1d00;color:#ffd95a;box-shadow:0 2px 4px #0005}
+.spi,.spi:active{background:none;box-shadow:none;min-height:44px;width:44px;padding:0;display:inline-grid;place-items:center;flex:none;transform:none}
+.spi span,.ii{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font:800 17px/1 Rokkitt,serif;background:var(--tasto);color:var(--ink);box-shadow:var(--su1)}.ii{width:21px;height:21px;font-size:14px;position:absolute;left:36px;top:calc(50% + 8px);background:#1d1a22;color:#fff;box-shadow:0 1px 3px #0007}
+.pw{position:relative}.ev .spi{position:absolute;top:10px;right:10px;z-index:1}.ev .spi span{background:#2a1d00;color:#ffd95a;box-shadow:0 2px 4px #0005}
 .togi{display:grid;grid-template-columns:1fr 44px;align-items:center;border-bottom:1px solid var(--line)}.togi .tog{border:0}
 .spiega{margin:0;text-align:left;display:grid;gap:12px;background:var(--cava);border-radius:20px;padding:16px;box-shadow:var(--giu)}.spiega dt{font-weight:700}.spiega dd{margin:2px 0 0;line-height:1.45}.voci{margin-top:16px}
 .grandec svg{width:210px;max-width:70%;overflow:visible;filter:drop-shadow(0 8px 8px #0005);margin:4px 0 8px}

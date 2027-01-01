@@ -79,7 +79,7 @@ function scena(c){if(c===cOra)return;cOra=c;const R=document.documentElement;c?R
  $('brace').innerHTML=Array.from({length:[0,9,16,24][c]},(_,i)=>`<i style="left:${(i*41+7)%100}%;width:${4+i*7%6}px;height:${4+i*7%6}px;animation-duration:${6+i*5%7}s;animation-delay:-${i*1.7%11}s"></i>`).join('')}
 /* Scarica in anticipo le immagini del livello che sta per arrivare */
 let pronto=0;function anticipa(m){const c=livello(m)+1;if(!m.op.caos||c>3||c<=pronto||m.hands.length%PASSO<PASSO-2)return;pronto=c;const s=sfx(c),l=[`cielo${s}`,`prato${s}`,'sole-c'];[0,1].forEach(p=>{l.push(`fondo-${p}${s}`,`fronde-${p}${s}`,`cielo-${p}${s}`);if(c>1)[1,0,-1].forEach(u=>l.push(`${F(p)}-${p}-${u}-i`))});l.forEach(n=>new Image().src=`img/${n}.webp`)}
-const info=(t,k,n)=>`<button type="button" class="info" data-in="${t}${k}" aria-label="Spiegazione di ${n}"><span>i</span></button>`;
+const info=(t,k,n)=>`<button type="button" class="spi" data-in="${t}${k}" aria-label="Spiegazione di ${n}"><span>i</span></button>`;
 const spiega=(q,d,e)=>`<dl class="spiega">${q?`<div><dt>Quando</dt><dd>${q}</dd></div>`:''}<div><dt>Nel dettaglio</dt><dd>${d}</dd></div>${e?`<div><dt>Esempio</dt><dd>${e}</dd></div>`:''}</dl>`;
 const day=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
 function duel(tab){const m=live(),r=metr(ms);let v,g,b,risk=[0,0],u=[0,0];const cs=tab==='tavolo'&&cfg?livello(m):0;scena(cs);
@@ -240,7 +240,7 @@ function accesso(st){$('acc').hidden=st==='dentro';$('acct').textContent=st==='f
 async function sito(){navigator.storage?.persist?.().catch(()=>{});
  if(location.protocol==='https:'||location.hostname==='localhost'){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);await operaio()}
  const gia=ls.get(ONL);if(gia)nota('Carico le vostre partite…');else{collega(locale());accesso('solo')}
- try{C=await(window.nuvolaProva||import('./nuvola.js?v=8'))}catch{if(gia)nota('Serve la rete per ritrovare le vostre partite. Riprova tra poco.');return}
+ try{C=await(window.nuvolaProva||import('./nuvola.js?v=9'))}catch{if(gia)nota('Serve la rete per ritrovare le vostre partite. Riprova tra poco.');return}
  $('accb').disabled=false;
  C.utente(async u=>{if(!u){dentro=null;if(ls.get(ONL)){stacca();db=null;ready=false;cfg=null;ms=[];nota('');render();accesso('fuori')}return}
   if(entrando)return;dentro=u.email;if(ls.get(ONL))apriOnline();else await unisci()})}
