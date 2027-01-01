@@ -35,6 +35,6 @@ const ICO={
 };
 const icona=k=>{const p=PW[k];return p.t?`<svg viewBox="0 0 40 40" aria-hidden="true"><text x="20" y="28" text-anchor="middle" class="ct" font-size="${p.t.length>2?20:23}" fill="currentColor">${p.t}</text></svg>`:p.i==='jolly'?`<svg viewBox="0 0 40 40" aria-hidden="true"><image href="img/cappello.webp" x="3" y="3" width="34" height="34"/></svg>`:`<svg viewBox="-8 -8 40 40" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[p.i]}</svg>`};
 
-/* Figure modellate in 3D. k: re, regina, fante, gatto. p: 0 blu, 1 rosso. u: 1 contento, 0 calmo, -1 preoccupato */
+/* Figure modellate in 3D. k: re, regina, fante, gatto. p: 0 blu, 1 rosso. u: 1 contento, 0 calmo, -1 preoccupato. inf: con le corna */
 const FIG={re:'Re',regina:'Regina',fante:'Fante',gatto:'Gatto'};
-const figura=(k,p,u=0)=>`<img class="fig" src="img/${k}-${p}-${u}.webp" alt="${FIG[k]}" width="520" height="520" draggable="false">`;
+const figura=(k,p,u=0,inf=false)=>`<img class="fig" src="img/${k}-${p}-${u}${inf?'-i':''}.webp" alt="${FIG[k]}" width="520" height="520" draggable="false">`;

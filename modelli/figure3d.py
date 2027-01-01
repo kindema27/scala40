@@ -1,6 +1,6 @@
 from base import *
-def figura(k,p,u,f,res=560,spp=40):
-    M.clear(); reset(res,res,spp); world((.75,.82,.95),.55)
+def figura(k,p,u,f,res=560,spp=40,inf=False):
+    M.clear(); reset(res,res,spp); world((.75,.82,.95) if not inf else [(.5,.42,.85),(.95,.45,.35)][p],.55 if not inf else .42)
     C=['#2a55c9','#d3303f'][p]; D=['#1a3486','#971b2c'][p]
     G=mat('#f6b92c',.28,.75,bump=.05); W=mat('#f7f1e8',.8,bump=.35,scale=14); I=mat('#1c1512',.18,bump=0,coat=1)
     S=mat('#f2bd96',.5,sss=.35,bump=.06); R=mat(C,.5,bump=.18,scale=7); Rd=mat(D,.5,bump=.18,scale=7)
@@ -99,9 +99,16 @@ def figura(k,p,u,f,res=560,spp=40):
         e=bpy.data.objects.new('e',None); bpy.context.collection.objects.link(e)
         for q in par: q.parent=e
         e.scale=(sc,sc*.92,sc); e.location=(0 if not cat else .12,.06,z0); e.rotation_euler=(.1,.03 if not cat else .2,math.pi/8)
-    area((-4,-5,5),(0,0,0),3,520,(1,.95,.86)); area((5,-4,1),(0,0,-.3),4,150,(.8,.88,1)); area((2.5,4,4),(0,0,.3),2.5,520,(1,.9,.75)); area((-4,3,1),(0,0,0),2,200,(.75,.88,1))
+    if inf:
+        # corna e luce dal basso
+        hm=mat(['#3b2a78','#7a0f1c'][p],.28,bump=.25,scale=14,coat=.5); q={'re':(.86,.42),'regina':(1.02,.55),'fante':(.98,.42),'gatto':(1.02,.3)}[k]
+        for sd in (-1,1):
+            x,z=q; tube([(sd*(x-.25),-.2,z-.1),(sd*(x+.28),-.34,z+.12),(sd*(x+.62),-.4,z+.55),(sd*(x+.5),-.42,z+1.12),(sd*(x+.2),-.45,z+1.42)],.25,hm,taper=[1.05,1,.78,.42,.05])
+        fc=[(.35,.5,1),(1,.35,.08)][p]; area((-4,-5,5),(0,0,0),3,300,(1,.86,.8)); area((0,-6,-4.5),(0,0,-.3),4,520,fc); area((4,3,1),(0,0,0),2.5,520,fc); area((-4,3,1),(0,0,0),2.5,520,fc)
+    else:
+        area((-4,-5,5),(0,0,0),3,520,(1,.95,.86)); area((5,-4,1),(0,0,-.3),4,150,(.8,.88,1)); area((2.5,4,4),(0,0,.3),2.5,520,(1,.9,.75)); area((-4,3,1),(0,0,0),2,200,(.75,.88,1))
     cam((0,-13,.35),(0,0,-.22),92); out(f)
 if __name__=='__main__':
     import time
     for a in sys.argv[1:]:
-        k,p,u=a.split(','); t=time.time(); figura(k,int(p),int(u),f'out/{k}-{p}-{u}.png'); print(a,round(time.time()-t,1),flush=True)
+        k,p,u,*i=a.split(','); t=time.time(); figura(k,int(p),int(u),f'out/{k}-{p}-{u}'+('-i' if i else '')+'.png',inf=bool(i)); print(a,round(time.time()-t,1),flush=True)

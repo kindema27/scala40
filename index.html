@@ -8,9 +8,10 @@
 <meta name="description" content="Segnapunti per la Scala 40 in due, con imprevisti, azioni e missioni segrete.">
 <meta name="theme-color" content="#266894">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&family=Rokkitt:wght@800&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
+<div id="brace" aria-hidden="true"></div>
 <header class="top"><h1><img src="img/cappello.webp" alt="" width="260" height="260">Scala 40</h1>
 <nav aria-label="Sezioni"><a href="#tavolo">Tavolo</a><a href="#storico">Storico</a><a href="#sfide">Sfide</a><a href="#regole">Regole</a></nav></header>
 <div id="note" role="status">Carico le vostre partite…</div>
@@ -33,7 +34,8 @@
 <div class="stakes"><label class="f">Posta in palio<input id="stake" maxlength="80" autocomplete="off" placeholder="Chi perde…"></label><button type="button" id="idea">Pesca un’idea</button></div>
 <div><label class="tog"><input type="checkbox" id="o-ev" checked><span><b>Imprevisti</b><span class="soft sm">Una carta per ogni mano cambia le regole o i punti.</span></span></label>
 <label class="tog"><input type="checkbox" id="o-pow" checked><span><b>Azioni</b><span class="soft sm">Tre a testa, e una nuova ogni 5 mani. Ciascuna vale una volta.</span></span></label>
-<label class="tog"><input type="checkbox" id="o-mis" checked><span><b>Missioni segrete</b><span class="soft sm">Una nuova a ogni mano, da fare all’altro senza farsi scoprire.</span></span></label></div>
+<label class="tog"><input type="checkbox" id="o-mis" checked><span><b>Missioni segrete</b><span class="soft sm">Una nuova a ogni mano, da fare all’altro senza farsi scoprire.</span></span></label>
+<label class="tog"><input type="checkbox" id="o-caos" checked><span><b>Caos</b><span class="soft sm">Dopo 5 mani i punti di chi perde valgono ×2, dopo 10 ×3, dopo 15 ×4.</span></span></label></div>
 <button class="go">Inizia la partita</button></form>
 
 <div id="live" hidden><div class="ev" id="ev"></div>
@@ -41,7 +43,7 @@
 <div class="prox" id="prox"></div>
 <div class="pl" id="pl"></div>
 <div class="carta"><h2 style="margin-bottom:8px">Le mani giocate</h2><div id="sheet"></div>
-<div class="foot" style="margin-top:12px"><p id="posta"></p><button class="lnk" id="quit">Annulla la partita</button></div></div></div>
+<div class="foot" style="margin-top:12px"><p id="posta"></p><button class="lnk" id="caosi" hidden>Attiva il caos</button><button class="lnk" id="quit">Annulla la partita</button></div></div></div>
 </section>
 
 <section class="v" id="v-storico" hidden>
@@ -62,7 +64,8 @@
 <section class="v" id="v-regole" hidden>
 <div class="carta"><h2>Come si contano i punti</h2><p>Chi chiude segna zero. L’altro somma le carte che ha ancora in mano. Perde chi arriva per primo al limite della partita.</p>
 <div class="pts" id="pts"></div></div>
-<div class="carta"><h2>Azioni</h2><p>A inizio partita ne ricevete tre a testa, e ogni 5 mani giocate ne pescate una nuova. Ognuna si usa una volta sola. Se più raddoppi cadono nella stessa mano, i punti non superano mai il triplo.</p><div class="deck p" id="pwl"></div></div>
+<div class="carta"><h2>Caos</h2><p>Serve a non far durare troppo le partite. Cresce con le mani giocate e moltiplica i punti di chi perde la mano.</p><div class="lvl"><div class="l0"><b>×1</b>Mani 1–5</div><div class="l1"><b>×2</b>Mani 6–10</div><div class="l2"><b>×3</b>Mani 11–15</div><div class="l3"><b>×4</b>Dalla 16 in poi</div></div><p class="sm soft">Si moltiplica con gli altri raddoppi. Le carte che fissano un massimo, come Tetto a 30 e Paracadute, valgono sul totale. Le missioni segrete non cambiano.</p></div>
+<div class="carta"><h2>Azioni</h2><p>A inizio partita ne ricevete tre a testa, e ogni 5 mani giocate ne pescate una nuova. Ognuna si usa una volta sola. Se più raddoppi cadono nella stessa mano, insieme non superano mai il triplo, a cui si aggiunge il caos.</p><div class="deck p" id="pwl"></div></div>
 <div class="carta"><h2>Imprevisti</h2><p>Se ne scopre uno prima di ogni mano. Quelli che toccano i punti entrano nel conto da soli.</p><div class="deck" id="evl"></div></div>
 <div class="carta"><h2>Missioni segrete</h2><p>A ogni mano ricevete una busta a testa con una cosa da far fare, dire o credere all’altro. Con le carte c’entra poco o niente.</p>
 <ul class="reg"><li><b>Se riesce</b> e l’altro non se ne accorge, togli i punti della busta.</li><li><b>Se ti scopre</b> mentre ci provi, quei punti li prendi.</li><li><b>Se non ci provi</b> non succede niente.</li><li><b>Una sola accusa per mano:</b> chi sospetta dice «è la missione!». Se sbaglia, per quella mano non può più accusare.</li><li><b>Non vale</b> chiedere apertamente di fare la cosa, o spiegare il perché.</li></ul>
@@ -89,9 +92,9 @@
 <footer aria-hidden="true"></footer>
 <div id="toast" role="status" hidden></div>
 
-<script src="mazzi.js?v=6"></script>
-<script src="missioni.js?v=6"></script>
-<script src="figure.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="mazzi.js?v=7"></script>
+<script src="missioni.js?v=7"></script>
+<script src="figure.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
