@@ -223,7 +223,7 @@ function accesso(st){$('acc').hidden=st==='dentro';$('acct').textContent=st==='f
 async function sito(){navigator.storage?.persist?.().catch(()=>{});
  if(location.protocol==='https:'||location.hostname==='localhost'){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);await operaio()}
  const gia=ls.get(ONL);if(gia)nota('Carico le vostre partite…');else{collega(locale());accesso('solo')}
- try{C=await(window.nuvolaProva||import('./nuvola.js?v=5'))}catch{if(gia)nota('Serve la rete per ritrovare le vostre partite. Riprova tra poco.');return}
+ try{C=await(window.nuvolaProva||import('./nuvola.js?v=6'))}catch{if(gia)nota('Serve la rete per ritrovare le vostre partite. Riprova tra poco.');return}
  $('accb').disabled=false;
  C.utente(async u=>{if(!u){dentro=null;if(ls.get(ONL)){stacca();db=null;ready=false;cfg=null;ms=[];nota('');render();accesso('fuori')}return}
   if(entrando)return;dentro=u.email;if(ls.get(ONL))apriOnline();else await unisci()})}

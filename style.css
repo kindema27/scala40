@@ -53,7 +53,7 @@ nav a[aria-current]{background:linear-gradient(170deg,#ffdc63,#f8b616);color:var
 .raggi{width:88%;left:6%;top:2%;opacity:0;transform:scale(.5);transition:opacity .5s,transform .7s cubic-bezier(.3,1.5,.5,1)}
 .sole .raggi{opacity:1;transform:none;animation:gira 50s linear .7s infinite}@keyframes gira{to{transform:rotate(360deg)}}
 .posa{position:absolute;left:0;right:0;bottom:-6%;text-align:center;transform:translate3d(calc(var(--sx)*4px),calc(var(--sy)*9px),0)}
-.posa .fig{width:min(112%,290px);max-width:none;height:auto;margin-inline:-6%;filter:drop-shadow(5px 6px 5px #0a182899) drop-shadow(0 0 2px #0a182866)}
+.posa .fig{width:min(112%,clamp(172px,25vh,216px)*.98);max-width:none;height:auto;margin-inline:-6%;filter:drop-shadow(5px 6px 5px #0a182899) drop-shadow(0 0 2px #0a182866)}
 .fronde{left:-3%;right:-3%;bottom:-4%;z-index:3;transform:translate3d(calc(var(--sx)*7px),calc(var(--sy)*3px),0)}.fronde img{display:block;width:100%;height:auto;filter:drop-shadow(0 -2px 5px #0a1828a6) drop-shadow(0 3px 3px #0a182880)}
 .info{padding:14px 9px 8px;position:relative}.side+.side .info{text-align:right}
 .who{font:800 20px/1.15 Gabarito,sans-serif;overflow-wrap:anywhere;display:flex;gap:7px;align-items:center;color:var(--a)}.who svg{width:18px;height:18px;flex:none}
