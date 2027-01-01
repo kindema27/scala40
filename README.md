@@ -11,9 +11,9 @@ Un tavolo da Scala 40 per due: segna mani, punti e partite, e rende ogni mano di
 ## Che cosa fa
 
 - **Punti:** si toccano le carte rimaste in mano e la somma si fa da sola. Limite a 101, 201 o 301; ogni mano si può correggere o eliminare.
-- **Imprevisti:** 51 carte, una per mano. Quelle che toccano i punti entrano nel conto da sole.
-- **Azioni:** 27 in tutto. Tre a testa all'inizio, poi una nuova ogni 5 mani giocate. Ciascuna vale una volta.
-- **Missioni segrete:** una busta a testa a ogni mano, con qualcosa da far fare o dire all'altro senza farsi scoprire. Se riesce si tolgono punti, se ti scopre si prendono. Nel mazzo ce ne sono 682 e prima di ripetersi devono uscire quasi tutte.
+- **Imprevisti:** 102 carte, una per mano. Quelle che toccano i punti entrano nel conto da sole.
+- **Azioni:** 54 in tutto. Tre a testa all'inizio, poi una nuova ogni 5 mani giocate. Ciascuna vale una volta.
+- **Missioni segrete:** una busta a testa a ogni mano, con qualcosa da far fare o dire all'altro senza farsi scoprire. Se riesce si tolgono punti, se ti scopre si prendono. Nel mazzo ce ne sono 1.494 e prima di ripetersi devono uscire quasi tutte.
 - **Caos:** dopo 5 mani i punti di chi perde valgono doppio, dopo 10 triplo, dopo 15 quadruplo, e il paesaggio scende un passo alla volta all'inferno. Si può spegnere quando si inizia una partita.
 - **Storico e sfide:** testa a testa, posta in palio con i pegni da riscuotere, 14 medaglie e una gara che cambia ogni mese.
 

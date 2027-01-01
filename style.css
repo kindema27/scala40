@@ -145,6 +145,7 @@ summary .num{font-size:28px;white-space:nowrap}summary b{display:block}details>d
 .row{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.row>span{flex:1}.paid{text-decoration:line-through;color:var(--soft)}
 
 /* regole */
+.tutte{border:0;margin-top:8px}.tutte>summary{background:var(--tasto);box-shadow:var(--su1);border-radius:18px;padding:10px 18px}
 .pts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px;max-width:560px}.pts div{text-align:center;font-weight:600;font-size:14px;line-height:1.25}.pts svg{width:100%;max-width:92px;display:block;margin:0 auto 10px;overflow:visible;filter:drop-shadow(0 6px 6px #10283a59)}
 .deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px;margin-top:8px}
 .deck>div{display:grid;grid-template-columns:86px 1fr 44px;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.deck p{color:var(--soft);font-size:15px;line-height:1.35}

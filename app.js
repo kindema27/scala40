@@ -21,20 +21,20 @@ function norm(r){if(!r||!/^[\w-]{1,40}$/.test(r.id))return null;
 
 /* ---------- calcoli ---------- */
 /* Valore di una carta rimasta: a = imprevisto, u = azioni di chi ha perso, z = azioni di chi ha chiuso */
-function val(k,a,u=[],z=[]){const e=EV[a]||{};let v;if(e.flat!=null)v=e.flat;else if(k==='J')v=e.jolly??25;else if(k==='A')v=e.ace??11;else if(k==='F')v=e.fig??10;else{v=e.set?.[k]??+k;if(v<=5&&e.low!=null)v=e.low;else if(+k<10&&e.num!=null)v=e.num}
- if(k==='J'&&z.includes('tr'))v=Math.max(50,v);if(k==='J'&&u.includes('jo'))v=Math.min(10,v);if(k==='F'&&u.includes('fi'))v=Math.min(5,v);if(k==='A'&&u.includes('al'))v=Math.min(1,v);return v}
-function conta(c,a,u=[],z=[]){let s=0,x=0;for(const k in c)if(c[k]>0){const v=val(k,a,u,z);s+=v*c[k];x=Math.max(x,v)}return u.includes('sc')?s-x:s}
+function val(k,a,u=[],z=[]){if(z.includes('ns'))u=[];const e=EV[a]||{};let v;if(e.flat!=null)v=e.flat;else if(k==='J')v=e.jolly??25;else if(k==='A')v=e.ace??11;else if(k==='F')v=e.fig??10;else{v=e.set?.[k]??+k;if(v<=5&&e.low!=null)v=e.low;else if(+k<10&&e.num!=null)v=e.num}
+ if(k==='J'&&z.includes('tr'))v=Math.max(50,v);if(k==='F'&&z.includes('fp'))v=Math.max(15,v);if(k==='A'&&z.includes('aa'))v=Math.max(20,v);if(k==='J'&&u.includes('jo'))v=Math.min(10,v);if(k==='F'&&u.includes('fi'))v=Math.min(5,v);if(k==='A'&&u.includes('al'))v=Math.min(1,v);if(+k<=5&&u.includes('gr'))v=0;return u.includes('cf')?Math.min(5,v):v}
+function conta(c,a,u=[],z=[]){let s=0,x=0;for(const k in c)if(c[k]>0){const v=val(k,a,u,z);s+=v*c[k];x=Math.max(x,v)}return u.includes('sc')&&!z.includes('ns')?s-x:s}
 /* Caos: dopo 5 mani i punti di chi perde valgono doppio, dopo 10 triplo, dopo 15 quadruplo.
    Il moltiplicatore resta scritto nella mano (k), così correggerne una non sposta le altre */
 const PASSO=5,livello=m=>m?.op?.caos?Math.min(3,Math.floor(m.hands.length/PASSO)):0;
 /* Punti di una mano, senza le missioni. Tetti e minimi valgono sul totale, dopo i moltiplicatori */
-function delta(h){const e=EV[h.ev]||{},w=h.w,l=1-w,has=(p,k)=>U(h,p).includes(k);
- let x=h.p*Math.min(3,(e.mult||1)*(h.im&&h.imx?2:1)*(has(0,'x2')?2:1)*(has(1,'x2')?2:1))*(h.k||1);
- if(e.min)x=Math.max(e.min,x);if(has(w,'mi'))x=Math.max(30,x);if(e.cap)x=Math.min(e.cap,x);if(has(l,'te'))x=Math.min(25,x);if(has(l,'sh'))x/=2;
- const d=[0,0];d[l]=Math.ceil(x)+(has(w,'co')?10:0);d[w]=0-(e.closer||0)-(has(w,'bo')?10:0);
- if(has(l,'rb')){const y=Math.min(10,d[l]);d[l]-=y;d[w]+=y}return d}
+function delta(h){const e=EV[h.ev]||{},w=h.w,l=1-w,has=(p,k)=>U(h,p).includes(k),dif=k=>has(l,k)&&!has(w,'ns'); /* dif: difese di chi ha perso */
+ let x=h.p*Math.min(3,(e.mult||1)*(h.im&&h.imx?2:1)*(has(0,'x2')?2:1)*(has(1,'x2')?2:1))*(dif('af')?1:(h.k||1)+(has(w,'br')?1:0))*(has(w,'mz')?1.5:1);
+ if(e.min)x=Math.max(e.min,x);if(has(w,'mi'))x=Math.max(30,x);if(e.cap)x=Math.min(e.cap,x);if(dif('te'))x=Math.min(25,x);if(dif('sh'))x/=2;
+ const d=[0,0];d[l]=Math.max(0,Math.ceil(x)+(e.add||0)+(has(w,'co')?10:0)+(has(w,'si')?5:0)-(dif('sn')?10:0));d[w]=0-(e.closer||0)-(has(w,'bo')?10:0)-(has(w,'cs')?15:0)-(has(w,'si')?5:0);
+ const passa=y=>{d[l]-=y;d[w]+=y};if(dif('rb'))passa(Math.min(10,d[l]));if(dif('me'))passa(Math.min(20,Math.floor(d[l]/2)));return d}
 /* Punti della missione segreta: tolti se riesce, presi se l'altro la scopre */
-function premio(h,p){const x=h['s'+p];if(!x)return 0;const v=x.v*(EV[h.ev]?.mm||1)*(U(h,p).includes('mp')?2:1);return x.r==='ok'?-v:x.r==='ko'?(U(h,p).includes('im')?0:v):0}
+function premio(h,p){const x=h['s'+p];if(!x)return 0;const v=x.v*(EV[h.ev]?.mm||1)*(U(h,p).includes('mp')?2:1);return x.r==='ok'?-v-(U(h,p).includes('sr')?5:0):x.r==='ko'?(U(h,p).includes('im')?0:v):0}
 function tot(m){if(m.fin)return{t:m.fin.slice(),rows:[]};const t=[0,0],rows=[],mi=n=>(m.mis||[]).forEach((x,p)=>{if(x.at!=null&&Math.min(x.at,m.hands.length)===n){t[p]-=x.v;rows.push({p,v:x.v,t:t.slice()})}});mi(0);
  m.hands.forEach((h,i)=>{const d=delta(h);[0,1].forEach(p=>t[p]+=d[p]+=premio(h,p));rows.push({h,i,d,t:t.slice()});mi(i+1)});return{t,rows}}
 const used=(m,p,k,skip=-1)=>m.hands.some((h,i)=>i!==skip&&U(h,p).includes(k))||U(m.cur,p).includes(k);
@@ -46,7 +46,7 @@ function metr(list){const r=[0,1].map(()=>({w:0,capp:0,rim:0,s:0,smax:0,hs:0,hma
    if(!m.fin){if(T.t[w]>=m.lim-10)c.filo++;if(m.hands.length>=12)c.mar++;if(m.op.pow&&!m.hands.some(h=>U(h,w).length))c.solo++}}});return r}
 const medals=list=>{const r=metr(list);return[0,1].map(p=>MED.filter(b=>r[p][b[2]]>=b[3]).map(b=>b[0]))};
 const serve=(x,op)=>!x.need||op[x.need];
-function draw(m,not){const past=m.hands.slice(-25).map(h=>h.ev).concat(not||[]);return rnd(Object.keys(EV).filter(k=>!past.includes(k)&&serve(EV[k],m.op)))}
+function draw(m,not){const past=m.hands.slice(-60).map(h=>h.ev).concat(not||[]);return rnd(Object.keys(EV).filter(k=>!past.includes(k)&&serve(EV[k],m.op)))}
 /* Missioni: prima quelle mai uscite, poi le più vecchie. viste tiene l'ordine di uscita, dalla più lontana */
 function pescaM(n=1){const gia=new Set(viste),mai=ogniMissione.filter(i=>!gia.has(i)),out=[];
  for(let j=0;j<n;j++){const fam=viste.slice(-4).map(i=>i[0]);let pool=(mai.length>=12?mai:mai.concat(viste.slice(0,150))).filter(i=>!out.includes(i));const altre=pool.filter(i=>!fam.includes(i[0]));if(altre.length)pool=altre;
@@ -101,7 +101,7 @@ function tavolo(){const m=live();$('setup').hidden=!ready||!!cfg;$('nuova').hidd
  $('pl').hidden=!m.op.pow&&!m.op.mis;
  $('pl').innerHTML=[0,1].map(p=>{let h=`<div class="carta"><h3 class="${p?'b':'a'}">${esc(N(p))}</h3>`;
   if(m.op.mis){const x=m.cur['s'+p],v=x?premio({...m.cur,['s'+p]:{...x,r:'ok'}},p):0;h+=!x?'<p class="sm soft">La missione segreta arriva dalla prossima mano.</p>':x.r?`<button class="busta fatta" data-bu="${p}"><span class="timbro ${x.r}">${x.r==='ok'?'Riuscita':'Scoperta'}</span><span><b>${x.r==='ok'?'−'+-v:'+'+premio(m.cur,p)} a fine mano</b><small>Tocca per rivedere</small></span></button>`:`<button class="busta" data-bu="${p}"><img src="img/busta-${p}.webp" alt="" width="420" height="285"><span><b>Missione segreta</b><small>Solo per ${esc(N(p))}, vale ${-v}</small></span></button>`}
-  if(m.op.pow){const nd=daPescare(m,p),L=m['pw'+p].filter(k=>!used(m,p,k)||(U(m.cur,p).includes(k)&&k!=='re'&&k!=='mu')),out=m['pw'+p].filter(k=>!L.includes(k));
+  if(m.op.pow){const nd=daPescare(m,p),L=m['pw'+p].filter(k=>!used(m,p,k)||(U(m.cur,p).includes(k)&&!['re','mu','sg'].includes(k))),out=m['pw'+p].filter(k=>!L.includes(k));
    if(nd)h+=`<button class="go pesca" data-dr="${p}">Pesca un’azione</button>`;
    h+=L.map(k=>{const act=U(m.cur,p).includes(k);return`<button class="pw ${act?'on':''}" data-az="${k}" data-p="${p}">${icona(k)}<span>${PW[k].n}<small>${act?'In gioco':PW[k].s}</small></span><i class="ii" aria-hidden="true">i</i></button>`}).join('')||'<p class="sm soft">Nessuna azione da giocare.</p>';
    if(out.length)h+=`<p class="sm soft">Usate: ${out.map(k=>PW[k].n).join(', ')}</p>`}
@@ -130,11 +130,11 @@ const figOf=(a,p)=>document.querySelector(`[name=${a}f${p}]:checked`).value;
 function fillSet(){if(!cfg)return;[0,1].forEach(p=>{$('c'+p).value=cfg.names[p];$('cf'+p+F(p)).checked=true});$('cim').checked=cfg.im!==false}
 $('evl').innerHTML=Object.entries(EV).map(([k,e])=>`<div>${ventaglio(e.art)}<div><h3>${e.n}</h3><p>${e.d}</p></div>${info('e',k,e.n)}</div>`).join('');
 $('pwl').innerHTML=Object.keys(PW).map(k=>`<div>${icona(k)}<div><h3>${PW[k].n}</h3><p>${PW[k].d}</p></div>${info('p',k,PW[k].n)}</div>`).join('');
-$('conta').textContent=ogniMissione.length;
+$('conta').textContent=ogniMissione.length.toLocaleString('it-IT');$('npw').textContent=Object.keys(PW).length;$('nev').textContent=Object.keys(EV).length;
 $('pts').innerHTML=[['7c','Dal 2 al 10: il loro valore'],['Qh','J, Q e K: 10 punti'],['As','Asso: 11 punti'],['JJ','Jolly: 25 punti']].map(x=>`<div><svg viewBox="0 0 56 80" aria-hidden="true">${carta(x[0])}</svg>${x[1]}</div>`).join('');
 
 /* ---------- segnare una mano ---------- */
-const CARTE=['sc','jo','fi','al','tr']; /* azioni che cambiano il valore delle carte: servono le carte, non il totale */
+const CARTE=['sc','jo','fi','al','tr','gr','cf','fp','aa']; /* azioni che cambiano il valore delle carte: servono le carte, non il totale */
 const kn=k=>k==='F'?'JQK':k==='J'?'Jolly':k;
 function openH(i=-1){const m=live();if(!m||!can())return;const h=m.hands[i];H=h?{liv:9,id:m.id,i,n:m.hands.length,ev:h.ev,w:h.w,p:h.p,c:{...h.c},im:h.im,s:[0,1].map(p=>h['s'+p]?.r||null),us:U(h,0).concat(U(h,1)).filter(k=>qd(k)!=='mano')}:{liv:livello(m),id:m.id,s:[0,1].map(p=>m.cur['s'+p]?.r||null),i:-1,n:m.hands.length,ev:m.cur.ev,w:null,p:0,c:{},im:false,us:[]};showH()}
 function showH(){$('hpw').dataset.k='';$('hp').value=H.p||'';drawH();if(!$('dm').open)$('dm').showModal()}
@@ -200,7 +200,7 @@ addEventListener('click',e=>{const b=e.target.closest('button[data-pw],button[da
  if(d.bu)return busta(+d.bu);if(d.az)return azione(p,d.az);
  if('es'in d&&m){m.cur['s'+p].r=d.es||null;$('ds').close();put(m);return d.es&&toast(d.es==='ok'?'Missione riuscita, '+N(1-p)+' non ha capito niente.':N(1-p)+' ha smascherato la missione.')}
  if(d.dr&&m){const q=+d.dr;if(!daPescare(m,q))return;const k=rnd(azioni(m.op).filter(x=>!m['pw'+q].includes(x)));m['pw'+q].push(k);m['dr'+q]++;put(m);return azione(q,k,true)}
- if(d.pw&&m){const u=m.cur['u'+p],k=d.pw;if(used(m,p,k)&&!u.includes(k))return;$('ds').close();if(k==='re'){if(u.includes(k))return;u.push(k);m.cur.ev=draw(m,[m.cur.ev])}else if(k==='mu'){if(u.includes(k))return;if(!m.cur['s'+p]||m.cur['s'+p].r)return toast('La missione di questa mano è già conclusa.');u.push(k);m.cur['s'+p]=pescaM(1)[0]}else if(u.includes(k))m.cur['u'+p]=u.filter(x=>x!==k);else u.push(k);put(m)}
+ if(d.pw&&m){const u=m.cur['u'+p],k=d.pw;if(used(m,p,k)&&!u.includes(k))return;$('ds').close();if(k==='re'||k==='sg'){if(u.includes(k))return;u.push(k);m.cur.ev=k==='sg'?'tregua':draw(m,[m.cur.ev])}else if(k==='mu'){if(u.includes(k))return;if(!m.cur['s'+p]||m.cur['s'+p].r)return toast('La missione di questa mano è già conclusa.');u.push(k);m.cur['s'+p]=pescaM(1)[0]}else if(u.includes(k))m.cur['u'+p]=u.filter(x=>x!==k);else u.push(k);put(m)}
  if(d.ed)openH(+d.ed);
  if(d.del)ask('Eliminare questa partita dallo storico?','Elimina',()=>del(d.del));
  if(d.reopen){$('dr').close();if(L)return toast('C’è già una partita in corso.');const o=clone(ms.find(x=>x.id===d.reopen)),h=o.hands.pop();o.done=false;delete o.win;delete o.end;delete o.paid;if(h){o.cur={ev:h.ev,u0:h.u0.filter(k=>qd(k)==='mano'),u1:h.u1.filter(k=>qd(k)==='mano')};[0,1].forEach(p=>{if(h['s'+p])o.cur['s'+p]=h['s'+p]})}put(o);location.hash='tavolo'}
@@ -240,7 +240,7 @@ function accesso(st){$('acc').hidden=st==='dentro';$('acct').textContent=st==='f
 async function sito(){navigator.storage?.persist?.().catch(()=>{});
  if(location.protocol==='https:'||location.hostname==='localhost'){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);await operaio()}
  const gia=ls.get(ONL);if(gia)nota('Carico le vostre partite…');else{collega(locale());accesso('solo')}
- try{C=await(window.nuvolaProva||import('./nuvola.js?v=9'))}catch{if(gia)nota('Serve la rete per ritrovare le vostre partite. Riprova tra poco.');return}
+ try{C=await(window.nuvolaProva||import('./nuvola.js?v=10'))}catch{if(gia)nota('Serve la rete per ritrovare le vostre partite. Riprova tra poco.');return}
  $('accb').disabled=false;
  C.utente(async u=>{if(!u){dentro=null;if(ls.get(ONL)){stacca();db=null;ready=false;cfg=null;ms=[];nota('');render();accesso('fuori')}return}
   if(entrando)return;dentro=u.email;if(ls.get(ONL))apriOnline();else await unisci()})}

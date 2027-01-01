@@ -4,6 +4,7 @@
    Imprevisti, campi che cambiano il conto dei punti (tutti facoltativi):
      mult   moltiplica i punti di chi perde        closer  punti tolti a chi chiude
      jolly, ace, fig, num, low   valore delle carte rimaste (low = dal 2 al 5)
+     add    punti fissi in più o in meno per chi perde, dopo tutti gli altri conti
      flat   ogni carta vale uguale                 min, cap  minimo e massimo della mano
      set    valore di singole carte, come {7:20}   mm     moltiplica i punti delle missioni
      need   'mis' se serve che le missioni siano attive
@@ -59,10 +60,61 @@ const EV={
  mercato:{n:'Mercato',d:'Scoprite tre carte accanto al mazzo. Una volta nella mano puoi prenderne una invece di pescare.',art:['4s','Jd','Ah']},
  ultime:{n:'Ultime due',d:'Chi resta con due carte deve dirlo. Se lo dimentica e l’altro se ne accorge, pesca una carta.',art:['3d','Kc']},
  niente:{n:'Attacchi sospesi',d:'Nei primi cinque turni non si attaccano carte alle combinazioni sul tavolo.',art:['5h','6h','7h']},
- inizio:{n:'Inizia chi dà le carte',d:'In questa mano gioca per primo chi ha dato le carte.',art:['As','##']}
+ inizio:{n:'Inizia chi dà le carte',d:'In questa mano gioca per primo chi ha dato le carte.',art:['As','##']},
+ quarto:{n:'Sconto di un quarto',d:'I punti di chi perde calano di un quarto.',mult:.75,art:['##','−¼']},
+ dazio:{n:'Dazio fisso',d:'Chi perde la mano prende 10 punti in più.',add:10,art:['Kc','+10']},
+ condono:{n:'Condono',d:'A chi perde la mano si tolgono 10 punti dal conto.',add:-10,art:['9d','−10']},
+ granpremio:{n:'Gran premio',d:'Chi chiude toglie 15 punti dal proprio totale.',closer:15,art:['Ah','−15']},
+ gabella:{n:'Tassa salata',d:'Anche chi chiude prende 10 punti.',closer:-10,art:['Qc','+10']},
+ tetto20:{n:'Tetto a 20',d:'Chi perde la mano prende al massimo 20 punti.',cap:20,art:['Kh','20']},
+ tetto50:{n:'Tetto a 50',d:'Chi perde la mano prende al massimo 50 punti.',cap:50,art:['Kd','Ks','50']},
+ minimo40:{n:'Minimo 40',d:'Chi perde la mano prende almeno 40 punti.',min:40,art:['3c','40']},
+ assimin:{n:'Assi al minimo',d:'Ogni asso rimasto in mano vale un punto solo.',ace:1,art:['Ad','Ac','1']},
+ figpes:{n:'Figure pesanti',d:'J, Q e K rimasti in mano valgono 15 punti.',fig:15,art:['Jc','Qd','15']},
+ tre15:{n:'Tre dispettosi',d:'Ogni 3 rimasto in mano costa 15 punti.',set:{3:15},art:['3s','3h','15']},
+ otto0:{n:'Otto gratis',d:'Gli 8 rimasti in mano non contano.',set:{8:0},art:['8d','8c','0']},
+ nove20:{n:'Nove salati',d:'Ogni 9 rimasto in mano costa 20 punti.',set:{9:20},art:['9s','9h','20']},
+ due20:{n:'Due prepotenti',d:'Ogni 2 rimasto in mano costa 20 punti.',set:{2:20},art:['2h','2c','20']},
+ mezzane:{n:'Carte di mezzo gratis',d:'Le carte dal 6 al 9 rimaste in mano non contano.',set:{6:0,7:0,8:0,9:0},art:['6s','7d','9c']},
+ tondi:{n:'Cinque e dieci gratis',d:'I 5 e i 10 rimasti in mano non contano.',set:{5:0,10:0},art:['5d','10s']},
+ flat3:{n:'Tre punti a carta',d:'Ogni carta rimasta in mano vale 3 punti, jolly compresi.',flat:3,art:['Jd','2s','3']},
+ flat10:{n:'Dieci punti a carta',d:'Ogni carta rimasta in mano vale 10 punti, jolly compresi.',flat:10,art:['4h','Kc','10']},
+ jolly0:{n:'Jolly in omaggio',d:'I jolly rimasti in mano non contano.',jolly:0,art:['JJ','0']},
+ jolly75:{n:'Jolly rovente',d:'Un jolly rimasto in mano costa 75 punti.',jolly:75,art:['75','JJ']},
+ nobili0:{n:'Nobiltà gratis',d:'J, Q e K rimasti in mano non contano.',fig:0,art:['Js','Qh','Kc']},
+ triplog:{n:'Triplo gioco',d:'Le missioni segrete di questa mano valgono il triplo.',mm:3,need:'mis',art:['##','Jh','×3']},
+ rincorsa:{n:'Rincorsa',d:'Chi apre per secondo deve superare i punti di apertura dell’altro.',art:['8h','9h','10h']},
+ rossa:{n:'Scala rossa',d:'Per aprire serve almeno una scala di cuori o di quadri.',art:['5h','6h','7h']},
+ nera:{n:'Scala nera',d:'Per aprire serve almeno una scala di picche o di fiori.',art:['8s','9s','10s']},
+ figobb:{n:'Figura obbligata',d:'Per aprire serve almeno una figura tra le carte calate.',art:['Qs','Qd','Qc']},
+ senzaassi:{n:'Assi esclusi',d:'Le combinazioni con cui apri non possono contenere assi.',art:['As','##']},
+ lunghe:{n:'Scale lunghe',d:'In questa mano le scale devono avere almeno quattro carte.',art:['3d','4d','5d','6d']},
+ tardi:{n:'Apertura a tempo',d:'Chi non ha aperto entro il decimo turno pesca una carta in più.',art:['##','10′']},
+ duealla:{n:'Due alla volta',d:'In tutta la mano si pescano due carte e se ne scartano due.',art:['##','##','2h','Kd']},
+ fondo:{n:'Dal fondo',d:'Dal mazzo si pesca l’ultima carta invece della prima.',art:['7c','##']},
+ buio:{n:'Scarti al buio',d:'Gli scarti si mettono coperti: chi li pesca prende al buio.',art:['##','##','Jd']},
+ scartilib:{n:'Scarti liberi',d:'Si può pescare dagli scarti anche prima di aver aperto.',art:['4d','8s']},
+ pila:{n:'Pila intera',d:'Chi pesca dagli scarti prende le ultime tre carte.',art:['2s','7h','Jc']},
+ bis:{n:'Bis',d:'Chi apre per primo gioca subito un altro turno.',art:['Ah','+1']},
+ salto:{n:'Salta un giro',d:'Chi cala un poker fa saltare un turno all’altro.',art:['9s','9h','9d','9c']},
+ regalo:{n:'Regalo di benvenuto',d:'Chi apre per primo dà una carta coperta all’altro.',art:['##','Qh']},
+ lesta:{n:'Mano lesta',d:'Una volta a testa, invece di pescare dal mazzo, si pesca dalla mano dell’altro.',art:['##','##','5c']},
+ pegno:{n:'Carta in pegno',d:'Prima di iniziare mettete da parte una carta coperta: torna a chi apre.',art:['##','Ad']},
+ rifare:{n:'Mani scambiate',d:'Dopo aver guardato le carte, scambiatevi tutta la mano.',art:['Kh','##','2c']},
+ trepasso:{n:'Tre di passaggio',d:'Prima di iniziare passatevi tre carte coperte a vostra scelta.',art:['##','##','##']},
+ scoperta:{n:'Carta scoperta',d:'Ognuno gioca con una delle proprie carte sempre scoperta.',art:['6c','##','##']},
+ mancina:{n:'Mano mancina',d:'Si pesca e si scarta con la mano che non si usa di solito.',art:['Jh','Js']},
+ disordine:{n:'Carte in disordine',d:'Le carte in mano non si possono riordinare.',art:['7s','Kd','2h','9c']},
+ corsa:{n:'Corsa all’apertura',d:'Quando uno apre, l’altro ha cinque turni per farlo.',art:['10d','5′']},
+ mobile:{n:'Tavolo mobile',d:'Dopo aver aperto si possono spostare le carte già sul tavolo.',art:['4s','5s','6s']},
+ lenta:{n:'Chiusura lenta',d:'Nessuno può chiudere nei primi otto turni.',art:['##','Kc','8']},
+ nobile:{n:'Scarto nobile',d:'Per chiudere, l’ultimo scarto deve essere una figura o un asso.',art:['Kd','As']},
+ chlibera:{n:'Chiusura libera',d:'Si può chiudere anche senza scartare l’ultima carta.',art:['10c','Jc','Qc']},
+ nojollysc:{n:'Jolly da tenere',d:'In questa mano i jolly non si possono scartare.',art:['JJ','##']},
+ dichiarati:{n:'Jolly dichiarati',d:'Chi ha un jolly in mano lo deve dire, sempre.',art:['JJ','Qs']}
 };
 
-/* Azioni. need dice che cosa deve essere attivo ('ev' imprevisti, 'mis' missioni); q dice quando si usano: 'mano' durante la mano, 'perde' o 'chiude' mentre si segnano i punti */
+/* Azioni. need dice che cosa deve essere attivo ('ev' imprevisti, 'mis' missioni, 'caos'); q dice quando si usano: 'mano' durante la mano, 'perde' o 'chiude' mentre si segnano i punti */
 const PW={
  x2:{n:'Raddoppio',q:'mano',t:'×2',s:'Prima di vedere le carte',d:'Lo dichiari prima di guardare le carte: chi perde la mano prende il doppio, anche se sei tu.'},
  re:{n:'Nuova carta',q:'mano',need:'ev',i:'giro',s:'Cambia l’imprevisto',d:'Scarti l’imprevisto della mano e ne peschi un altro.'},
@@ -90,7 +142,34 @@ const PW={
  mu:{n:'Missione nuova',q:'mano',need:'mis',i:'busta',s:'Cambia la tua missione',d:'Butti via la tua missione segreta di questa mano e ne peschi un’altra.'},
  dt:{n:'Investigatore',q:'mano',need:'mis',i:'lente',s:'Un’accusa in più',d:'In questa mano hai un’accusa in più per smascherare la missione dell’altro.'},
  mp:{n:'Missione doppia',q:'mano',need:'mis',t:'×2',s:'Missione a punti doppi',d:'La tua missione di questa mano vale il doppio, sia se riesce sia se l’altro la scopre.'},
- im:{n:'Faccia tosta',q:'mano',need:'mis',i:'maschera',s:'Se ti scopre: zero punti',d:'Se in questa mano l’altro scopre la tua missione, non prendi punti.'}
+ im:{n:'Faccia tosta',q:'mano',need:'mis',i:'maschera',s:'Se ti scopre: zero punti',d:'Se in questa mano l’altro scopre la tua missione, non prendi punti.'},
+ sn:{n:'Sconto',q:'perde',t:'−10',s:'Se perdi: 10 in meno',d:'Se perdi la mano, prendi 10 punti in meno.'},
+ gr:{n:'Carte leggere',q:'perde',t:'2–5',s:'Se perdi: 2–5 gratis',d:'Se perdi la mano, le carte dal 2 al 5 che ti sono rimaste non contano.'},
+ cf:{n:'Conto fisso',q:'perde',t:'5',s:'Se perdi: massimo 5 a carta',d:'Se perdi la mano, ogni carta che ti è rimasta vale al massimo 5 punti.'},
+ me:{n:'Spartizione',q:'perde',i:'dividi',s:'Se perdi: metà all’altro',d:'Se perdi la mano, metà dei tuoi punti li prende chi ha chiuso, fino a 20.'},
+ af:{n:'Ignifugo',q:'perde',need:'caos',i:'goccia',s:'Se perdi: niente caos',d:'Se perdi la mano, il caos non moltiplica i tuoi punti.'},
+ cs:{n:'Cassaforte',q:'chiude',t:'−15',s:'Se chiudi: −15 a te',d:'Se chiudi la mano, togli 15 punti dal tuo totale.'},
+ fp:{n:'Figure amare',q:'chiude',i:'corona',s:'Se chiudi: J Q K a 15',d:'Se chiudi la mano, le figure rimaste all’altro costano 15 punti.'},
+ aa:{n:'Assi amari',q:'chiude',t:'A20',s:'Se chiudi: assi a 20',d:'Se chiudi la mano, gli assi rimasti all’altro costano 20 punti.'},
+ mz:{n:'Rincaro',q:'chiude',t:'×1,5',s:'Se chiudi: metà in più',d:'Se chiudi la mano, l’altro prende la metà dei punti in più.'},
+ si:{n:'Scippo',q:'chiude',i:'scambio',s:'Se chiudi: 5 all’altro',d:'Se chiudi la mano, 5 punti passano dal tuo totale a quello dell’altro.'},
+ ns:{n:'Niente sconti',q:'chiude',i:'stop',s:'Se chiudi: via le sue difese',d:'Se chiudi la mano, le azioni con cui l’altro si difende non valgono.'},
+ br:{n:'Benzina sul fuoco',q:'chiude',need:'caos',i:'fiamma',s:'Se chiudi: caos +1',d:'Se chiudi la mano, per l’altro il caos vale un livello in più.'},
+ bg:{n:'Borseggio',q:'mano',i:'scambio',s:'Pesca dalla sua mano',d:'Una volta nella mano, invece di pescare dal mazzo, peschi una carta a caso dalla mano dell’altro.'},
+ oc:{n:'Occhio lungo',q:'mano',i:'occhio',s:'Guarda le prossime tre',d:'Guardi le prime tre carte del mazzo e le rimetti nell’ordine che vuoi.'},
+ ps:{n:'Passo',q:'mano',i:'salta',s:'Salta il tuo turno',d:'Una volta nella mano puoi passare: non peschi e non scarti.'},
+ tb:{n:'Turno bonus',q:'mano',t:'+1',s:'Gioca due turni di fila',d:'Finito il tuo turno, ne giochi subito un altro.'},
+ st:{n:'Fermo un giro',q:'mano',i:'stop',s:'L’altro salta un turno',d:'L’altro salta il suo prossimo turno.'},
+ rv:{n:'Rovista',q:'mano',i:'mazzo',s:'Scegli tra gli scarti',d:'Peschi una carta qualsiasi dalla pila degli scarti, non solo l’ultima.'},
+ rc:{n:'Riciclo',q:'mano',i:'giro',s:'Scambia con l’ultimo scarto',d:'Scambi una tua carta con l’ultima degli scarti, poi giochi normalmente.'},
+ sg:{n:'Colpo di spugna',q:'mano',need:'ev',i:'gomma',s:'Cancella l’imprevisto',d:'L’imprevisto di questa mano viene annullato e si gioca senza.'},
+ pm:{n:'Buona memoria',q:'mano',i:'occhio',s:'Guarda tutti gli scarti',d:'Una volta nella mano guardi tutta la pila degli scarti.'},
+ lg:{n:'Partenza leggera',q:'mano',t:'12',s:'Inizia con una carta in meno',d:'Prima di iniziare rimetti una carta nel mazzo e giochi con 12 carte.'},
+ ig:{n:'Interrogatorio',q:'mano',t:'?',s:'Chiedi di una carta',d:'Chiedi all’altro se ha in mano una certa carta: deve dire la verità.'},
+ mn:{n:'Mano nuova',q:'mano',i:'giro',s:'Cambia tutte le carte',d:'Prima di iniziare restituisci tutte le tue carte e ne ricevi altrettante.'},
+ jp:{n:'Jolly protetto',q:'mano',i:'scudo',s:'I tuoi jolly non si toccano',d:'In questa mano l’altro non può recuperare i jolly dalle tue combinazioni.'},
+ so:{n:'Soffiata',q:'mano',need:'mis',i:'busta',s:'Un indizio sulla sua missione',d:'L’altro ti dà un indizio di una sola parola sulla sua missione segreta.'},
+ sr:{n:'Straordinario',q:'mano',need:'mis',t:'+5',s:'Missione riuscita: 5 in più',d:'Se la tua missione di questa mano riesce, togli 5 punti in più.'}
 };
 
 const IDEE=['Chi perde cucina la prossima cena','Chi vince riceve la colazione a letto','Chi perde fa un massaggio di dieci minuti','Chi vince sceglie il film','Chi perde lava i piatti per due giorni','Chi perde offre il gelato','Chi vince sceglie la musica in macchina','Chi perde prepara il caffè per una settimana','Chi perde organizza la prossima uscita','Chi vince salta un turno di pulizie'];

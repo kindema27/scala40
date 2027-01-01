@@ -8,7 +8,7 @@
 <meta name="description" content="Segnapunti per la Scala 40 in due, con imprevisti, azioni e missioni segrete.">
 <meta name="theme-color" content="#266894">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&family=Rokkitt:wght@800&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <div id="brace" aria-hidden="true"></div>
@@ -66,8 +66,8 @@
 <div class="pts" id="pts"></div></div>
 <div class="carta"><h2>Le parole sulle carte</h2><dl class="spiega voci"><div><dt>Turno</dt><dd>Peschi una carta, se puoi cali o attacchi, poi ne scarti una.</dd></div><div><dt>Combinazione</dt><dd>Un tris, un poker o una scala di almeno tre carte dello stesso seme.</dd></div><div><dt>Aprire</dt><dd>Calare per la prima volta nella mano, con combinazioni che sommate valgono almeno 40 punti.</dd></div><div><dt>Attaccare</dt><dd>Aggiungere carte alle combinazioni già sul tavolo. Si può solo dopo aver aperto.</dd></div><div><dt>Chiudere</dt><dd>Restare senza carte, scartando l’ultima. La mano finisce.</dd></div><div><dt>Chiudere in mano</dt><dd>Aprire e chiudere nello stesso turno, senza aver calato niente prima.</dd></div></dl></div>
 <div class="carta"><h2>Caos</h2><p>Serve a non far durare troppo le partite. Cresce con le mani giocate e moltiplica i punti di chi perde la mano.</p><div class="lvl"><div class="l0"><b>×1</b>Mani 1–5</div><div class="l1"><b>×2</b>Mani 6–10</div><div class="l2"><b>×3</b>Mani 11–15</div><div class="l3"><b>×4</b>Dalla 16 in poi</div></div><p class="sm soft">Si moltiplica con gli altri raddoppi. Le carte che fissano un massimo, come Tetto a 30 e Paracadute, valgono sul totale. Le missioni segrete non cambiano.</p></div>
-<div class="carta"><h2>Azioni</h2><p>A inizio partita ne ricevete tre a testa, e ogni 5 mani giocate ne pescate una nuova. Ognuna si usa una volta sola. Se più raddoppi cadono nella stessa mano, insieme non superano mai il triplo, a cui si aggiunge il caos.</p><div class="deck p" id="pwl"></div></div>
-<div class="carta"><h2>Imprevisti</h2><p>Se ne scopre uno prima di ogni mano. Quelli che toccano i punti entrano nel conto da soli.</p><div class="deck" id="evl"></div></div>
+<div class="carta"><h2>Azioni</h2><p>A inizio partita ne ricevete tre a testa, e ogni 5 mani giocate ne pescate una nuova. Ognuna si usa una volta sola. Se più raddoppi cadono nella stessa mano, insieme non superano mai il triplo, a cui si aggiunge il caos.</p><details class="tutte"><summary><b>Vedi tutte le azioni</b><span class="num" id="npw"></span></summary><div class="deck p" id="pwl"></div></details></div>
+<div class="carta"><h2>Imprevisti</h2><p>Se ne scopre uno prima di ogni mano. Quelli che toccano i punti entrano nel conto da soli.</p><details class="tutte"><summary><b>Vedi tutti gli imprevisti</b><span class="num" id="nev"></span></summary><div class="deck" id="evl"></div></details></div>
 <div class="carta"><h2>Missioni segrete</h2><p>A ogni mano ricevete una busta a testa con una cosa da far fare, dire o credere all’altro. Con le carte c’entra poco o niente.</p>
 <ul class="reg"><li><b>Se riesce</b> e l’altro non se ne accorge, togli i punti della busta.</li><li><b>Se ti scopre</b> mentre ci provi, quei punti li prendi.</li><li><b>Se non ci provi</b> non succede niente.</li><li><b>Una sola accusa per mano:</b> chi sospetta dice «è la missione!». Se sbaglia, per quella mano non può più accusare.</li><li><b>Non vale</b> chiedere apertamente di fare la cosa, o spiegare il perché.</li></ul>
 <p>Nel mazzo ce ne sono <b id="conta"></b>. Prima escono quelle mai viste, poi ricominciano dalle più vecchie. Qui non le trovate scritte, per non rovinarvi la sorpresa.</p></div>
@@ -93,10 +93,10 @@
 <footer aria-hidden="true"></footer>
 <div id="toast" role="status" hidden></div>
 
-<script src="mazzi.js?v=9"></script>
-<script src="missioni.js?v=9"></script>
-<script src="spiegazioni.js?v=9"></script>
-<script src="figure.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="mazzi.js?v=10"></script>
+<script src="missioni.js?v=10"></script>
+<script src="spiegazioni.js?v=10"></script>
+<script src="figure.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
