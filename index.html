@@ -8,13 +8,14 @@
 <meta name="description" content="Segnapunti per la Scala 40 in due, con imprevisti, azioni e missioni segrete.">
 <meta name="theme-color" content="#266894">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800&family=Instrument+Sans:wght@400;500;600;700&family=Rokkitt:wght@800&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="top"><h1><img src="img/cappello.webp" alt="" width="260" height="260">Scala 40</h1>
 <nav aria-label="Sezioni"><a href="#tavolo">Tavolo</a><a href="#storico">Storico</a><a href="#sfide">Sfide</a><a href="#regole">Regole</a></nav></header>
 <div id="note" role="status">Carico le vostre partite…</div>
 
+<div id="acc" hidden><p id="acct"></p><button id="accb" disabled>Accedi con Google</button></div>
 <section class="duel" id="duel" aria-label="Punteggio">
 <div class="side" id="k0"><div class="vetrina" id="f0"><img class="fondo" src="img/fondo-0.webp" alt="" width="900" height="760"><img class="raggi" src="img/sole.webp" alt="" width="420" height="420"><div class="posa"></div><div class="fronde"><img src="img/fronde-0.webp" alt="" width="900" height="760"></div></div><div class="info"><div class="who"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1C9 6 2 9 2 14.500a5 5 0 0 0 8.600 3.400L8.500 23h7l-2.100-5.100A5 5 0 0 0 22 14.500C22 9 15 6 12 1z"/></svg><span id="n0">Mazzo blu</span></div><div class="big num" id="s0">0</div><div><div class="gap" id="g0"></div><div class="bar" id="b0"><i style="width:0"></i></div></div></div></div>
 <div class="side" id="k1"><div class="vetrina" id="f1"><img class="fondo" src="img/fondo-1.webp" alt="" width="900" height="760"><img class="raggi" src="img/sole.webp" alt="" width="420" height="420"><div class="posa"></div><div class="fronde"><img src="img/fronde-1.webp" alt="" width="900" height="760"></div></div><div class="info"><div class="who"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 22C6 17 1.500 13 1.500 8A5.500 5.500 0 0 1 12 5.500 5.500 5.500 0 0 1 22.500 8c0 5-4.500 9-10.500 14z"/></svg><span id="n1">Mazzo rosso</span></div><div class="big num" id="s1">0</div><div><div class="gap" id="g1"></div><div class="bar" id="b1"><i style="width:0"></i></div></div></div></div>
@@ -68,8 +69,8 @@
 <p>Nel mazzo ce ne sono <b id="conta"></b>. Prima escono quelle mai viste, poi ricominciano dalle più vecchie. Qui non le trovate scritte, per non rovinarvi la sorpresa.</p></div>
 <form id="set" class="carta"><h2>Impostazioni</h2><div class="two"><div><label class="f"><span class="a">Mazzo blu</span><input id="c0" maxlength="16" required autocomplete="off"></label><fieldset class="figs" data-figs="c" data-p="0"></fieldset></div><div><label class="f"><span class="b">Mazzo rosso</span><input id="c1" maxlength="16" required autocomplete="off"></label><fieldset class="figs" data-figs="c" data-p="1"></fieldset></div></div>
 <label class="tog"><input type="checkbox" id="cim" checked><span><b>La chiusura in mano vale doppio</b><span class="soft sm">Chi cala tutte le carte in un colpo solo, senza aver aperto prima, raddoppia i punti dell’altro.</span></span></label><button class="go">Salva</button></form>
-<form id="dati" class="carta"><h2>I vostri dati</h2><p id="dove"></p><button type="button" id="copia">Copia tutti i dati</button>
-<label class="f">Dati copiati da un altro dispositivo<textarea id="incolla" rows="3" autocomplete="off" placeholder="Incolla qui"></textarea></label><button>Unisci i dati incollati</button></form>
+<form id="dati" class="carta"><h2>I vostri dati</h2><p id="dove"></p><p id="chi" style="font-weight:600"></p><button type="button" id="copia">Copia tutti i dati</button>
+<label class="f">Dati copiati da un altro dispositivo<textarea id="incolla" rows="3" autocomplete="off" placeholder="Incolla qui"></textarea></label><button>Unisci i dati incollati</button><button type="button" class="lnk" id="esci" hidden>Esci dall’account Google</button></form>
 </section>
 </main>
 
@@ -88,9 +89,9 @@
 <footer aria-hidden="true"></footer>
 <div id="toast" role="status" hidden></div>
 
-<script src="mazzi.js?v=4"></script>
-<script src="missioni.js?v=4"></script>
-<script src="figure.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="mazzi.js?v=5"></script>
+<script src="missioni.js?v=5"></script>
+<script src="figure.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

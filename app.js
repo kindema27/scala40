@@ -199,13 +199,47 @@ hot?.snapshot?.(()=>({f:FI.map(i=>/box|radio/.test($(i).type)?$(i).checked:$(i).
 let want=null;const sheetBack=()=>{if(want&&ready&&cfg&&live()?.id===want.id&&live().hands.length===want.n&&want.s){H=want;showH()}if(ready)want=null};
 async function boot(d){d?.f?.forEach((v,j)=>{const e=$(FI[j]);v===!!v?e.checked=v:e.value=v});want=d?.H||null;render();
  const solo=!window.claude&&window.top===window;
- $('dove').textContent=solo?'Restano in questo browser, su questo dispositivo. Per spostarli o farne una copia, copiateli e incollateli altrove.':'Sono salvati nella pagina e li vede chi può aprirla. Qui potete copiarli o unire quelli di un altro dispositivo.';
- try{db=solo?locale():await window.claude?.use?.('db')||null}catch{db=null}
- if(!db){ready=true;$('note').textContent='In questa vista i dati non si salvano. Apri la pagina dal tuo account Claude.';return render()}
- let a=0,b=0,c=0;const tm=setTimeout(()=>$('note').textContent='Non riesco ancora a raggiungere i dati. Controlla la connessione.',10000),ok=()=>{if(a&&b&&c&&!ready){ready=true;clearTimeout(tm);$('note').hidden=true}render();if(H&&$('dm').open)drawH();sheetBack()},err=()=>{clearTimeout(tm);ready=false;$('note').hidden=false;$('note').textContent='Collegamento perso. Ricarica la pagina per continuare.'};
- db.doc('config/main').onSnapshot(s=>{if(s.exists){const n=!cfg;cfg=clone(s.data());if(n)fillSet()}if(!s.metadata.fromCache)a=1;ok()},err);
- db.doc('config/viste').onSnapshot(s=>{if(s.exists&&Array.isArray(s.data().l))viste=s.data().l.filter(i=>missione(i));if(!s.metadata.fromCache)c=1;ok()},err);
- db.collection('matches').onSnapshot(s=>{ms=s.docs.map(x=>norm(clone(x.data()))).filter(Boolean);if(!s.metadata.fromCache)b=1;ok()},err);
- if(solo&&location.protocol==='https:'){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);navigator.serviceWorker?.register('sw.js').catch(()=>{})}}
+ $('dove').textContent=solo?DOVE.qui:'Sono salvati nella pagina e li vede chi può aprirla. Qui potete copiarli o unire quelli di un altro dispositivo.';
+ if(solo)return sito();
+ try{db=await window.claude?.use?.('db')||null}catch{db=null}
+ if(!db){ready=true;nota('In questa vista i dati non si salvano. Apri la pagina dal tuo account Claude.');return render()}
+ collega(db)}
+const nota=t=>{$('note').hidden=!t;if(t)$('note').textContent=t};
+/* Ascolta un archivio e aspetta che tutte e tre le letture siano confermate prima di lasciar scrivere */
+let stacca=()=>{};
+function collega(d,dopo){stacca();db=d;ready=false;cfg=null;ms=[];viste=[];let a=0,b=0,c=0;
+ const tm=setTimeout(()=>{if(ready)return;if(cfg&&d.usaCopia)d.usaCopia();else nota('Non riesco ancora a raggiungere i dati. Controlla la connessione.')},cfg===null&&d.usaCopia?5000:10000);
+ const ok=()=>{if(a&&b&&c&&!ready){ready=true;clearTimeout(tm);nota('')}render();if(H&&$('dm').open)drawH();sheetBack();if(ready)dopo?.()},err=e=>{clearTimeout(tm);ready=false;nota(e?.code==='permission-denied'?'Questo account Google non è tra quelli ammessi al tavolo.':'Collegamento perso. Ricarica la pagina per continuare.')};
+ const u=[d.doc('config/main').onSnapshot(s=>{if(s.exists){const n=!cfg;cfg=clone(s.data());if(n)fillSet()}if(!s.metadata.fromCache)a=1;ok()},err),
+  d.doc('config/viste').onSnapshot(s=>{if(s.exists&&Array.isArray(s.data().l))viste=s.data().l.filter(i=>missione(i));if(!s.metadata.fromCache)c=1;ok()},err),
+  d.collection('matches').onSnapshot(s=>{ms=s.docs.map(x=>norm(clone(x.data()))).filter(Boolean);if(!s.metadata.fromCache)b=1;ok()},err)];
+ stacca=()=>{clearTimeout(tm);u.forEach(f=>typeof f==='function'&&f())}}
+
+/* ---------- sito su GitHub: archivio online con accesso Google ---------- */
+const DOVE={qui:'Per ora restano solo in questo browser: se cancelli i suoi dati o cambi telefono li perdi. Accedi con Google per salvarli online.',su:'Sono salvati online e restano anche se cambi telefono. Su questo dispositivo ne rimane una copia, che serve quando manca la rete.'};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}},ONL='scala40-online';
+let C=null,dentro=null,entrando=false;
+function accesso(st){$('acc').hidden=st==='dentro';$('acct').textContent=st==='fuori'?'Accedi per ritrovare le vostre partite.':'Le partite sono solo su questo telefono. Accedi per non perderle e giocare da tutti e due i telefoni.';$('accb').disabled=!C;$('esci').hidden=st!=='dentro';$('chi').textContent=st==='dentro'?'Accesso fatto come '+dentro+'.':'';$('dove').textContent=st==='dentro'?DOVE.su:DOVE.qui}
+async function sito(){navigator.storage?.persist?.().catch(()=>{});
+ if(location.protocol==='https:'||location.hostname==='localhost'){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.append(l);await operaio()}
+ const gia=ls.get(ONL);if(gia)nota('Carico le vostre partite…');else{collega(locale());accesso('solo')}
+ try{C=await(window.nuvolaProva||import('./nuvola.js?v=5'))}catch{if(gia)nota('Serve la rete per ritrovare le vostre partite. Riprova tra poco.');return}
+ $('accb').disabled=false;
+ C.utente(async u=>{if(!u){dentro=null;if(ls.get(ONL)){stacca();db=null;ready=false;cfg=null;ms=[];nota('');render();accesso('fuori')}return}
+  if(entrando)return;dentro=u.email;if(ls.get(ONL))apriOnline();else await unisci()})}
+/* Il vecchio service worker si metteva in mezzo anche alle richieste verso il database: si aspetta il nuovo */
+async function operaio(){const s=navigator.serviceWorker;if(!s)return;try{const r=await s.register('sw.js');if(s.controller&&(r.installing||r.waiting))await Promise.race([new Promise(f=>s.addEventListener('controllerchange',f,{once:true})),new Promise(f=>setTimeout(f,5000))])}catch{}}
+function apriOnline(){accesso('dentro');nota('Carico le vostre partite…');collega(C.archivio(e=>toast(e?.code==='permission-denied'?'Non salvato: questo account non è ammesso al tavolo.':'Non salvato online: riprova.')),()=>{if(cfg)ls.set('scala40-copia',JSON.stringify({scala40:2,cfg,ms,viste}))})}
+/* Primo accesso da questo telefono: porta online quello che c'è qui, senza toccare quello che c'è già */
+async function unisci(){entrando=true;nota('Porto online le partite di questo telefono…');
+ try{const o=await C.leggi(),L=(()=>{try{return JSON.parse(ls.get('scala40'))||{}}catch{return{}}})(),qui=Object.keys(L).filter(k=>k.startsWith('matches/')).map(k=>norm(L[k])).filter(Boolean),su=new Set(o.ms.map(m=>m.id)),nuove=qui.filter(m=>!su.has(m.id));
+  if(nuove.some(m=>!m.done)&&o.ms.some(m=>!m.done)){await C.esci();dentro=null;nota('');accesso('solo');return ask('Online c’è già una partita in corso. Prima di accedere finisci o annulla quella su questo telefono.','Ho capito',()=>{})}
+  const w=nuove.map(m=>['matches/'+m.id,clone(m)]);if(!o.cfg&&L['config/main'])w.push(['config/main',L['config/main']]);
+  const v=(L['config/viste']?.l||[]).filter(i=>missione(i)&&!o.viste.includes(i));if(v.length)w.push(['config/viste',{l:v.concat(o.viste)}]);
+  if(w.length)await C.scrivi(w);ls.set(ONL,'1');apriOnline();toast(nuove.length?(nuove.length===1?'Una partita portata online.':nuove.length+' partite portate online.'):'Accesso fatto: da ora salvo online.')}
+ catch(e){const no=e?.code==='permission-denied',chi=dentro;dentro=null;try{await C.esci()}catch{}nota('');accesso('solo');toast(no?chi+' non è tra gli indirizzi ammessi: controlla le regole di Firestore.':'Non riesco a raggiungere il database. Le partite restano qui, riprova tra poco.')}
+ finally{entrando=false}}
+$('accb').onclick=()=>C?.accedi().catch(e=>{const c=e?.code||'';if(/closed-by-user|cancelled-popup/.test(c))return;toast(/popup-blocked/.test(c)?'Il browser ha bloccato la finestra di accesso: consentila e riprova.':/unauthorized-domain/.test(c)?'Il sito non è tra i domini autorizzati di Firebase.':/operation-not-allowed|configuration-not-found/.test(c)?'In Firebase manca l’accesso con Google: va attivato.':'Accesso non riuscito, riprova.')});
+$('esci').onclick=()=>ask('Uscire da questo telefono? Le partite restano online.','Esci',()=>C?.esci());
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }

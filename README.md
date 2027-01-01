@@ -20,7 +20,16 @@ Sono file statici, senza installazione né compilazione: basta aprire `index.htm
 
 ## Dove finiscono i dati
 
-Partite e nomi restano nel browser del dispositivo (`localStorage`) e non passano da nessun server. Due telefoni quindi non si sincronizzano da soli: in **Regole → I vostri dati** si copiano da uno e si uniscono sull'altro.
+Dopo l'accesso con Google, partite e nomi stanno in un database Firestore e seguono l'account: si può cambiare telefono e segnare in due sulla stessa partita. Sul dispositivo resta una copia, così si gioca anche senza rete. Possono leggere e scrivere solo gli indirizzi elencati nelle regole del database, non in questo codice.
+
+Senza accesso tutto resta nel browser del dispositivo. Al primo accesso le partite già segnate passano online da sole.
+
+Per usare un database proprio si cambia la configurazione in `nuvola/sorgente.js` e si ricrea `nuvola.js`:
+
+```sh
+npm install firebase esbuild
+npx esbuild nuvola/sorgente.js --bundle --format=esm --minify --target=es2020 --outfile=nuvola.js
+```
 
 La stessa pagina funziona anche come artifact di Claude: lì usa l'archivio condiviso della pagina.
 
@@ -42,6 +51,7 @@ Le missioni nuove vanno in fondo al loro elenco: la posizione serve a ricordare 
 | `missioni.js` | Missioni segrete |
 | `figure.js` | Carte e icone |
 | `app.js` | Calcoli, comandi e salvataggio |
+| `nuvola/sorgente.js`, `nuvola.js` | Accesso Google e database online |
 | `img/` | Figure e paesaggi, modellati in 3D |
 | `modelli/` | Gli script Blender che li generano |
 | `sw.js`, `manifest.webmanifest` | Uso senza rete e installazione |
